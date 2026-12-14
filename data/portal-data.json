@@ -5,7 +5,7 @@
     "title": "EHSA-UI 2025/2026 General Elections Portal",
     "description": "Official electoral information hub published by EHSIEC. Obtain nomination forms, review accredited aspirants and manifestos, inspect screening scores, track electoral milestones, and verify constitutional eligibility rules.",
     "footerMotto": "Signed: EHSIEC | The EHSA-UI Constitution Remains Supreme.",
-    "adminPasscodeHash": "df4e4c70ba942c11b22b7a83de3804c3c5ac91a68b55a851c3ed75a6fba49f24"
+    "adminPasscodeHash": "c2b63e15040f4a4aca52f0201b87f819a5f10231dec44d68d7efd861079fa455"
   },
   "screening": {
     "resultsPublished": false,
@@ -116,7 +116,7 @@
       "role": "Secretary, EHSIEC 2025/2026"
     },
     {
-      "name": "Akintunde Iqmat",
+      "name": "Commissioner Akintunde Iqmat",
       "role": "Public Relations Officer (PRO), EHSIEC 2025/2026"
     }
   ],
