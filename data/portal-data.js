@@ -20,7 +20,7 @@ window.EHSIEC_DEFAULT_DATA = {
   "nomination": {
     "headline": "Nomination Forms Are On Sale",
     "windowLabel": "December 9 – 23, 2026",
-    "startDate": "2026-12-09",
+    "startDate": "2026-04-09",
     "endDate": "2026-12-23",
     "bank": "PalmPay",
     "accountNumber": "8033229158",
@@ -62,7 +62,7 @@ window.EHSIEC_DEFAULT_DATA = {
     "headline": "2025/2026 Voters Accreditation Portal",
     "notice": "All eligible undergraduate (100L–500L) and postgraduate students of the Department of Environmental Health Sciences, University of Ibadan must complete accreditation ahead of Election Day. Duplicate Matric Numbers are automatically blocked.",
     "closedMessage": "Voters accreditation is currently closed. Please monitor official EHSIEC announcements or check the electoral timetable.",
-    "endpointUrl": "",
+    "endpointUrl": "https://script.google.com/macros/s/AKfycbzbDGJT6ZSuRrcg4uD1BGZrELRwf6gXQTgIHZeZI3cnxx6XIpSo7ccsIT5Cazd6owSVtg/exec",
     "levels": [
       "100 Level",
       "200 Level",
