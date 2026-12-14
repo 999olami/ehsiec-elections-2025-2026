@@ -77,7 +77,7 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "campaign-ban",
       "title": "Lifting of Campaign Ban",
-      "dateLabel": "December 8, 2026",
+      "dateLabel": "December 9, 2026",
       "startDate": "2026-12-08",
       "endDate": "2026-12-08",
       "isTba": true,
