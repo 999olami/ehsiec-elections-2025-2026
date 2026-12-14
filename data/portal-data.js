@@ -154,8 +154,20 @@ window.EHSIEC_DEFAULT_DATA = {
       "role": "Secretary, EHSIEC 2025/2026"
     },
     {
+      "name": "Commissioner Bossey Karen",
+      "role": "Treasurer, EHSIEC 2025/2026"
+    },
+    {
       "name": "Commissioner Akintunde Iqmat",
       "role": "Public Relations Officer (PRO), EHSIEC 2025/2026"
+    },
+    {
+      "name": "Commissioner Atilade Racheal",
+      "role": "Member, EHSIEC 2025/2026"
+    },
+    {
+      "name": "Commissioner Adeyeye Esther",
+      "role": "Member, EHSIEC 2025/2026"
     }
   ],
   "candidates": []
