@@ -6,7 +6,7 @@ window.EHSIEC_DEFAULT_DATA = {
     "title": "EHSA-UI 2025/2026 General Elections Portal",
     "description": "Official electoral information hub published by EHSIEC. Obtain nomination forms, review accredited aspirants and manifestos, inspect screening scores, track electoral milestones, and verify constitutional eligibility rules.",
     "footerMotto": "Signed: EHSIEC | The EHSA-UI Constitution Remains Supreme.",
-    "adminPasscodeHash": "325bf7b049df0696cfe41086970ea8633c12ee95ca5823cd1bf5a8ba317ac50c"
+    "adminPasscodeHash": "df4e4c70ba942c11b22b7a83de3804c3c5ac91a68b55a851c3ed75a6fba49f24"
   },
   "screening": {
     "resultsPublished": false,
@@ -30,7 +30,8 @@ window.EHSIEC_DEFAULT_DATA = {
     "steps": [
       "Transfer the nomination fee to the official PalmPay account above (8033229158 — Karen Emike Bossey).",
       "Send your proof of payment via WhatsApp or SMS to 08033229158 along with your full name, level, and intended office.",
-      "Ensure all departmental dues are settled with official Financial Secretary receipts ahead of Screening on December 28, 2026."
+      "Ensure all departmental dues are settled with official Financial Secretary receipts ahead of Screening on December 28, 2026.",
+      "Form Fees: President - ₦4,000 | Vice President & General Secretary — ₦3,500 | Other Executive Offices — ₦3,000 | Legislative Council (EHSA-RC) — ₦2,000."
     ]
   },
   "timetableNotice": "All dates published in this electoral timetable are subject to official EHSIEC updates. Aspirants and voters are advised to monitor official Commission announcements regularly.",
@@ -116,7 +117,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "role": "Secretary, EHSIEC 2025/2026"
     },
     {
-      "name": "Hikmah",
+      "name": "Akintunde Iqmat",
       "role": "Public Relations Officer (PRO), EHSIEC 2025/2026"
     }
   ],
