@@ -19,8 +19,8 @@ window.EHSIEC_DEFAULT_DATA = {
   },
   "nomination": {
     "headline": "Nomination Forms Are On Sale",
-    "windowLabel": "December 1 – 23, 2026",
-    "startDate": "2026-04-09",
+    "windowLabel": "December 10 – 23, 2026",
+    "startDate": "2026-12-10",
     "endDate": "2026-12-23",
     "bank": "PalmPay",
     "accountNumber": "8033229158",
