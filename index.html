@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EHSA-UI 2025/2026 General Elections Portal | EHSIEC</title>
+    <meta
+      name="description"
+      content="Official 2025/2026 General Elections Portal of the Environmental Health Students' Independent Electoral Commission (EHSIEC), Environmental Health Students' Association, University of Ibadan (EHSA-UI). Obtain nomination forms, inspect electoral guidelines, view key dates, and read candidate manifestos."
+    />
+    <meta name="theme-color" content="#14532d" />
+    <link rel="icon" type="image/png" href="assets/ehsa-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" aria-label="EHSIEC Portal Home">
+          <img
+            src="assets/ehsa-logo.png"
+            alt="EHSA-UI Official Emblem"
+            class="brand-logo"
+            width="40"
+            height="40"
+          />
+          <span class="brand-text">
+            <span class="brand-name">EHSIEC · EHSA-UI</span>
+            <span class="brand-sub">2025/2026 General Elections</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="#candidates" class="nav-link" data-nav-target="candidates">Candidates</a>
+          <a href="screening.html" class="nav-link" id="nav-screening-scores">Screening Scores</a>
+          <a href="#timetable" class="nav-link" data-nav-target="timetable">Timetable</a>
+          <a href="#guidelines" class="nav-link" data-nav-target="guidelines">Guidelines</a>
+          <a href="#nomination-form" class="nav-link nav-link--cta" data-nav-target="nomination-form">Obtain Form</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#nomination-form" class="mobile-nav-link" data-nav-target="nomination-form">Obtain Form</a></li>
+          <li><a href="#candidates" class="mobile-nav-link" data-nav-target="candidates">Candidates &amp; Manifestos</a></li>
+          <li><a href="screening.html" class="mobile-nav-link">General Screening Scores</a></li>
+          <li><a href="#timetable" class="mobile-nav-link" data-nav-target="timetable">Timetable</a></li>
+          <li><a href="#guidelines" class="mobile-nav-link" data-nav-target="guidelines">Guidelines</a></li>
+          <li><a href="admin.html" class="mobile-nav-link">EHSIEC Admin Console</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero Banner -->
+      <section class="hero" aria-labelledby="portal-heading">
+        <div class="container hero-inner">
+          <div>
+            <div class="hero-brand-row">
+              <div class="hero-emblem-wrap">
+                <img
+                  src="assets/ehsa-logo.png"
+                  alt="Environmental Health Students' Association, University of Ibadan Crest"
+                  class="hero-emblem"
+                  width="80"
+                  height="80"
+                />
+              </div>
+              <div>
+                <p class="hero-eyebrow" id="hero-eyebrow">Environmental Health Students&rsquo; Independent Electoral Commission (EHSIEC)</p>
+                <p class="hero-assoc" id="hero-assoc">Environmental Health Students&rsquo; Association, University of Ibadan (EHSA-UI)</p>
+              </div>
+            </div>
+
+            <h1 class="hero-title" id="portal-heading">
+              EHSA-UI 2025/2026 General Elections Portal
+            </h1>
+            <p class="hero-desc" id="hero-desc">
+              Official electoral information hub published by EHSIEC. Obtain nomination forms, review accredited aspirants and manifestos, inspect screening scores, track electoral milestones, and verify constitutional eligibility rules.
+            </p>
+
+            <div class="hero-actions" role="navigation" aria-label="Portal Quick-Jump Links">
+              <a href="#nomination-form" class="btn btn-gold" id="quick-obtain-form">
+                Obtain Form
+              </a>
+              <a href="#candidates" class="btn btn-hero-outline" id="quick-candidates">
+                Candidates &amp; Manifestos
+              </a>
+              <a href="screening.html" class="btn btn-hero-outline" id="quick-screening">
+                Screening Scores
+              </a>
+              <a href="#timetable" class="btn btn-hero-outline" id="quick-timetable">
+                Timetable
+              </a>
+              <a href="#guidelines" class="btn btn-hero-outline" id="quick-guidelines">
+                Guidelines
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-summary-card" aria-label="Key Electoral Dates Summary">
+            <h2 class="hero-summary-title">At a Glance · 2025/2026 Cycle</h2>
+            <dl class="hero-fact-list" id="hero-fact-list">
+              <div class="hero-fact">
+                <dt>Nomination Forms &amp; Accreditation</dt>
+                <dd>Dec 9 – 23, 2026</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Screening of Aspirants</dt>
+                <dd>Dec 28, 2026</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Manifesto Presentation Day</dt>
+                <dd>Dec 29, 2026</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Election Day &amp; Counting</dt>
+                <dd>Dec 30, 2026</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Screening Pass Threshold</dt>
+                <dd>Above 50% (51%+)</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Section 1: Nomination Form Notice -->
+      <section class="section" id="nomination-form" aria-labelledby="nomination-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Aspirants&rsquo; Notice</p>
+            <h2 class="section-title" id="nomination-heading">Obtain Nomination Form</h2>
+            <p class="section-subtitle">
+              Interested and eligible members of the Department of Environmental Health Sciences, University of Ibadan may purchase nomination forms during the official window.
+            </p>
+          </div>
+
+          <article class="nomination-card">
+            <div class="nomination-header">
+              <div>
+                <h3 class="nomination-header-title" id="nomination-headline">Nomination Forms Are On Sale</h3>
+                <p class="nomination-header-sub" id="nomination-window-sub">Sales Window: December 9 – 23, 2026 &middot; Verify eligibility before payment</p>
+              </div>
+              <span class="badge badge--ongoing" id="nomination-status-badge">Sales Ongoing</span>
+            </div>
+
+            <div class="nomination-grid">
+              <div class="payment-panel">
+                <h4 class="panel-heading">Official Payment Account</h4>
+                <dl class="payment-details">
+                  <div class="payment-row">
+                    <dt>Bank</dt>
+                    <dd id="payment-bank-text">PalmPay</dd>
+                  </div>
+                  <div class="payment-row">
+                    <dt>Account Number</dt>
+                    <dd>
+                      <div class="account-copy-row">
+                        <span class="account-number" id="account-number-text">8033229158</span>
+                        <button
+                          type="button"
+                          class="copy-btn"
+                          id="copy-account-btn"
+                          data-copy="8033229158"
+                          aria-label="Copy PalmPay account number 8033229158"
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                          </svg>
+                          <span id="copy-btn-label">Copy Account Number</span>
+                        </button>
+                      </div>
+                    </dd>
+                  </div>
+                  <div class="payment-row">
+                    <dt>Account Name</dt>
+                    <dd id="payment-name-text">Karen Emike Bossey</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="steps-panel">
+                <div>
+                  <h4 class="panel-heading">How to Get the Form</h4>
+                  <ol class="howto-steps" id="nomination-steps-list">
+                    <li class="howto-step">
+                      <span class="step-num" aria-hidden="true">1</span>
+                      <span class="step-text">
+                        Transfer the nomination fee to the official <strong>PalmPay</strong> account above (<strong>8033229158</strong> &mdash; Karen Emike Bossey).
+                      </span>
+                    </li>
+                    <li class="howto-step">
+                      <span class="step-num" aria-hidden="true">2</span>
+                      <span class="step-text">
+                        Send your <strong>proof of payment</strong> via WhatsApp or SMS to <strong>08033229158</strong> along with your full name, level, and intended office.
+                      </span>
+                    </li>
+                    <li class="howto-step">
+                      <span class="step-num" aria-hidden="true">3</span>
+                      <span class="step-text">
+                        Ensure all departmental dues are settled with official Financial Secretary receipts ahead of <strong>Screening on December 28, 2026</strong>.
+                      </span>
+                    </li>
+                  </ol>
+                </div>
+
+                <div class="proof-actions">
+                  <a
+                    href="https://wa.me/2348033229158?text=Hello%20EHSIEC%2C%20I%20am%20sending%20my%20proof%20of%20payment%20for%20the%20EHSA-UI%202025%2F2026%20Nomination%20Form."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-emerald btn-sm"
+                    id="whatsapp-proof-link"
+                  >
+                    Send Proof via WhatsApp
+                  </a>
+                  <a href="sms:08033229158" class="btn btn-secondary btn-sm" id="sms-proof-link">
+                    Send SMS (08033229158)
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 2: Candidates & Manifestos Directory -->
+      <section class="section section--alt" id="candidates" aria-labelledby="candidates-heading">
+        <div class="container">
+          <div class="section-header" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;">
+            <div>
+              <p class="section-kicker">Aspirants Directory</p>
+              <h2 class="section-title" id="candidates-heading">Candidates &amp; Manifestos</h2>
+              <p class="section-subtitle">
+                Browse aspirants by council, portfolio, or level. Candidate manifestos unlock automatically after EHSIEC Screening for aspirants obtaining 51% and above.
+              </p>
+            </div>
+            <a href="screening.html" class="btn btn-primary btn-sm" id="general-screening-cta">
+              View General Screening Scores &rarr;
+            </a>
+          </div>
+
+          <div class="notice-banner" id="screening-gate-notice">
+            <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <div id="screening-gate-notice-text">
+              <strong>Manifestos Locked Until Screening:</strong> Official candidate manifestos will be published here immediately after EHSIEC Screening on December 28, 2026 for aspirants who score above 50% (51% and above). You can still inspect each candidate&rsquo;s profile, citation, and screening score page below.
+            </div>
+          </div>
+
+          <div class="directory-controls" aria-label="Filter candidates">
+            <div class="category-tabs" role="tablist" aria-label="Candidate council categories">
+              <button
+                type="button"
+                class="tab-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-category="All"
+                id="tab-all"
+              >
+                All <span class="tab-count" id="count-all">0</span>
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                data-category="Executive Council"
+                id="tab-executive"
+              >
+                Executive Council <span class="tab-count" id="count-executive">0</span>
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                aria-selected="false"
+                data-category="Legislative Council (EHSA-RC)"
+                id="tab-legislative"
+              >
+                Legislative Council (EHSA-RC) <span class="tab-count" id="count-legislative">0</span>
+              </button>
+            </div>
+
+            <div class="filter-row">
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <label for="candidate-search" class="sr-only">Search candidates and manifestos</label>
+                <input
+                  type="search"
+                  id="candidate-search"
+                  class="form-input form-input--icon"
+                  placeholder="Search by candidate name, portfolio, level, or manifesto..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="clear-candidate-search"
+                  class="input-clear"
+                  aria-label="Clear candidate search"
+                  hidden
+                >
+                  &times;
+                </button>
+              </div>
+
+              <div>
+                <label for="portfolio-filter" class="sr-only">Filter by portfolio or level</label>
+                <select id="portfolio-filter" class="form-select">
+                  <option value="All">All Portfolios &amp; Levels</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta" aria-live="polite">
+            <span id="candidate-results-count">Showing 0 candidates</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-candidate-filters" hidden>
+              Reset Filters
+            </button>
+          </div>
+
+          <div class="candidates-grid" id="candidates-grid"></div>
+
+          <div class="empty-state" id="candidates-empty" hidden>
+            <h3>No matching candidates found</h3>
+            <p>Try broadening your search keyword or switching the council and portfolio filters.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-reset-candidates">
+              Show All Candidates
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Electoral Timetable -->
+      <section class="section" id="timetable" aria-labelledby="timetable-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Official Schedule</p>
+            <h2 class="section-title" id="timetable-heading">2025/2026 Electoral Timetable</h2>
+            <p class="section-subtitle">
+              Key dates governing campaigns, nomination sales, accreditation, screening, manifesto presentation, and voting.
+            </p>
+          </div>
+
+          <div class="notice-banner" role="note">
+            <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <div id="timetable-notice-text">
+              <strong>Official Schedule Notice:</strong> All dates published in this electoral timetable are subject to official EHSIEC updates. Aspirants and voters are advised to monitor official Commission announcements regularly.
+            </div>
+          </div>
+
+          <ol class="timeline" id="timetable-list">
+            <li class="timeline-item" data-start="2026-12-08" data-end="2026-12-08">
+              <span class="timeline-node" aria-hidden="true">1</span>
+              <div class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">December 8, 2026</span>
+                  <span class="badge" data-status-badge>Scheduled</span>
+                </div>
+                <h3 class="timeline-title">Lifting of Campaign Ban</h3>
+                <p class="timeline-desc">Official commencement of lawful and decorous electoral campaigning in accordance with EHSA-UI constitutional rules.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item" data-start="2026-12-09" data-end="2026-12-23">
+              <span class="timeline-node" aria-hidden="true">2</span>
+              <div class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">December 9 – 23, 2026</span>
+                  <span class="badge" data-status-badge>Scheduled</span>
+                </div>
+                <h3 class="timeline-title">Sales of Nomination Forms</h3>
+                <p class="timeline-desc">Purchase of Executive Council and EHSA-RC nomination forms via PalmPay (8033229158) with proof of payment sent via WhatsApp/SMS.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item" data-start="2026-12-09" data-end="2026-12-23">
+              <span class="timeline-node" aria-hidden="true">3</span>
+              <div class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">December 9 – 23, 2026</span>
+                  <span class="badge" data-status-badge>Scheduled</span>
+                </div>
+                <h3 class="timeline-title">Voters Accreditation</h3>
+                <p class="timeline-desc">Verification and accreditation of eligible undergraduate and postgraduate voters across the Department of Environmental Health Sciences.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item" data-start="2026-12-28" data-end="2026-12-28">
+              <span class="timeline-node" aria-hidden="true">4</span>
+              <div class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">December 28, 2026</span>
+                  <span class="badge" data-status-badge>Scheduled</span>
+                </div>
+                <h3 class="timeline-title">Screening of Aspirants</h3>
+                <p class="timeline-desc">Mandatory screening before EHSIEC. Every aspirant must obtain a score above 50% (51% and above) to qualify for the ballot.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item" data-tba="true">
+              <span class="timeline-node" aria-hidden="true">5</span>
+              <div class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">TBA</span>
+                  <span class="badge badge--tba" data-status-badge>To Be Announced</span>
+                </div>
+                <h3 class="timeline-title">Press Screening (Executive Candidates Only)</h3>
+                <p class="timeline-desc">Press interaction and scrutiny session exclusively for Executive Council aspirants. Exact date and venue will be communicated officially by EHSIEC.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item" data-start="2026-12-29" data-end="2026-12-29">
+              <span class="timeline-node" aria-hidden="true">6</span>
+              <div class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">December 29, 2026</span>
+                  <span class="badge" data-status-badge>Scheduled</span>
+                </div>
+                <h3 class="timeline-title">Manifesto Presentation Day</h3>
+                <p class="timeline-desc">Cleared candidates present their vision, plans, and manifestos publicly to members of EHSA-UI.</p>
+              </div>
+            </li>
+
+            <li class="timeline-item is-highlight" data-start="2026-12-30" data-end="2026-12-30">
+              <span class="timeline-node" aria-hidden="true">7</span>
+              <div class="timeline-card">
+                <div class="timeline-card-top">
+                  <span class="timeline-date">December 30, 2026</span>
+                  <span class="badge" data-status-badge>Scheduled</span>
+                </div>
+                <h3 class="timeline-title">Election Day &amp; Immediate Counting</h3>
+                <p class="timeline-desc">Accredited voting followed immediately by transparent ballot counting at the election venue and official declaration of results.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Section 4: Official Electoral Guidelines -->
+      <section class="section section--alt" id="guidelines" aria-labelledby="guidelines-heading">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Constitutional Framework</p>
+            <h2 class="section-title" id="guidelines-heading">Official Electoral Guidelines</h2>
+            <p class="section-subtitle">
+              Search or expand any section below to inspect the official eligibility rules, academic thresholds, constituency seats, offences, sanctions, and dispute resolution procedures.
+            </p>
+          </div>
+
+          <div class="guidelines-toolbar">
+            <div class="input-wrap">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="guideline-search" class="sr-only">Search official electoral guidelines</label>
+              <input
+                type="search"
+                id="guideline-search"
+                class="form-input form-input--icon"
+                placeholder="Search guidelines (e.g., CGPA, 51%, 400L, IT, unopposed, petition, sanctions)..."
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="clear-guideline-search"
+                class="input-clear"
+                aria-label="Clear guideline search"
+                hidden
+              >
+                &times;
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="toggle-all-accordions" data-expanded="false">
+              Expand All Sections
+            </button>
+          </div>
+
+          <div class="guidelines-meta" aria-live="polite">
+            <span id="guidelines-match-count">Showing all 8 guideline sections</span>
+          </div>
+
+          <div class="accordion-list" id="guidelines-accordion">
+            <!-- 1. General Eligibility Requirements -->
+            <article class="accordion-item is-open" data-guideline-item>
+              <h3 class="sr-only">General Eligibility Requirements</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="true"
+                aria-controls="panel-eligibility"
+                id="trigger-eligibility"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">01</span>
+                  <span class="accordion-title">General Eligibility Requirements</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-eligibility" role="region" aria-labelledby="trigger-eligibility">
+                <ul class="rule-list">
+                  <li>
+                    <strong>Ordinary Membership Status:</strong> Must be a registered undergraduate or postgraduate student in the Department of Environmental Health Sciences, University of Ibadan <em>(Art. 3 Sec. 1)</em>.
+                  </li>
+                  <li>
+                    <strong>Financial Dues Settlement:</strong> All association dues must be paid up to date, backed by official Financial Secretary receipts <em>(Art. 8 Sec. 1 &amp; 3)</em>.
+                  </li>
+                  <li>
+                    <strong>Prohibition of Dual Elective Offices:</strong> No aspirant may contest for or hold two elective offices simultaneously.
+                  </li>
+                  <li>
+                    <strong>Disciplinary &amp; Academic Standing:</strong> Must maintain good disciplinary and academic standing, with no record of rustication, academic withdrawal, expulsion, or criminal conviction.
+                  </li>
+                  <li>
+                    <strong>Industrial Training (IT) Exclusion:</strong> 400-level students are ineligible to serve as Executive Council officers during 400L due to the mandatory 6-month Industrial Training <em>(Art. 8 Sec. 3 Sub-Sec. 1)</em>.
+                  </li>
+                </ul>
+                <div class="rule-callout">
+                  <strong>Mandatory Screening Threshold:</strong> Every aspirant must appear before EHSIEC and obtain a score <strong>above 50% (51% and above)</strong> to qualify.
+                </div>
+                <div class="rule-callout rule-callout--gold">
+                  <strong>Press Screening (Executive Council Only):</strong> In addition to general EHSIEC screening, all <strong>Executive Council</strong> aspirants must participate in Press Screening (date TBA). Press Screening does not apply to Legislative Council (EHSA-RC) aspirants.
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Academic CGPA Eligibility Thresholds -->
+            <article class="accordion-item" data-guideline-item>
+              <h3 class="sr-only">Academic CGPA Eligibility Thresholds</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="panel-cgpa"
+                id="trigger-cgpa"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">02</span>
+                  <span class="accordion-title">Academic CGPA Eligibility Thresholds</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-cgpa" role="region" aria-labelledby="trigger-cgpa" hidden>
+                <div class="rule-table-wrap">
+                  <table class="rule-table">
+                    <thead>
+                      <tr>
+                        <th>Office / Council</th>
+                        <th>Minimum Academic Requirement</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>President, Vice President, and General Secretary</strong></td>
+                        <td><span class="threshold-chip">Second Class Upper (2.1)</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>All Other Executive Portfolios</strong><br />
+                          Assistant General Secretary, Financial Secretary, Treasurer, Public Relations Officer, Director of Welfare, Director of Socials, Director of Sports
+                        </td>
+                        <td><span class="threshold-chip">Second Class Lower (2.2)</span></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Legislative Council (EHSA-RC) Undergraduate Candidates</strong>
+                        </td>
+                        <td>
+                          <span class="threshold-chip">2.0 CGPA (4.0 Scale)</span><br />
+                          <small>100-level constituency exempted.</small>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Level Eligibility for Declaration & Service -->
+            <article class="accordion-item" data-guideline-item>
+              <h3 class="sr-only">Level Eligibility for Declaration &amp; Service</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="panel-levels"
+                id="trigger-levels"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">03</span>
+                  <span class="accordion-title">Level Eligibility for Declaration &amp; Service</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-levels" role="region" aria-labelledby="trigger-levels" hidden>
+                <div class="rule-table-wrap">
+                  <table class="rule-table">
+                    <thead>
+                      <tr>
+                        <th>Executive Portfolio</th>
+                        <th>Declaration Level</th>
+                        <th>Service Level</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>President, Vice President &amp; General Secretary</strong></td>
+                        <td>400L</td>
+                        <td>500L</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Assistant General Secretary</strong></td>
+                        <td>100L, 200L, or 400L</td>
+                        <td>200L, 300L, or 500L (respectively)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Other Executive Portfolios</strong> (Financial Secretary, Treasurer, PRO, Director of Welfare, Director of Socials, Director of Sports)</td>
+                        <td>200L or 400L</td>
+                        <td>300L or 500L</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="rule-callout rule-callout--gold">
+                  <strong>Note on 400L Service:</strong> Consistent with the Industrial Training (IT) Exclusion <em>(Art. 8 Sec. 3 Sub-Sec. 1)</em>, students cannot serve as Executive Council officers during 400L.
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Composition & Constituency Distribution (EHSA-RC) -->
+            <article class="accordion-item" data-guideline-item>
+              <h3 class="sr-only">Composition &amp; Constituency Distribution (EHSA-RC)</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="panel-rc"
+                id="trigger-rc"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">04</span>
+                  <span class="accordion-title">Composition &amp; Constituency Distribution (EHSA-RC)</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-rc" role="region" aria-labelledby="trigger-rc" hidden>
+                <ul class="rule-list">
+                  <li>
+                    <strong>Undergraduate Constituencies (100L&ndash;500L):</strong> Two (2) elected representatives per undergraduate level (100L, 200L, 300L, 400L, and 500L).
+                  </li>
+                  <li>
+                    <strong>Postgraduate Constituencies:</strong> One (1) elected representative per postgraduate track across all three (3) postgraduate tracks.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 5. Prohibited Electoral Offences -->
+            <article class="accordion-item" data-guideline-item>
+              <h3 class="sr-only">Prohibited Electoral Offences</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="panel-offences"
+                id="trigger-offences"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">05</span>
+                  <span class="accordion-title">Prohibited Electoral Offences</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-offences" role="region" aria-labelledby="trigger-offences" hidden>
+                <ul class="rule-list rule-list--danger">
+                  <li><strong>Falsification of Credentials / Receipts:</strong> Forging or altering academic transcripts, CGPA records, identity documents, or Financial Secretary dues receipts.</li>
+                  <li><strong>Financial Malpractice / Bribery:</strong> Vote buying, inducement, or any form of financial corruption.</li>
+                  <li><strong>Indecorous / Defamatory Campaigning:</strong> Use of abusive, slanderous, or defamatory language or materials against opponents, voters, or the Commission.</li>
+                  <li><strong>Campaigning Outside Deadlines:</strong> Premature campaigning prior to the lifting of the ban or campaigning beyond officially stipulated hours and deadlines.</li>
+                  <li><strong>Electoral Violence / Intimidation:</strong> Physical aggression, threats, coercion, or disruption of electoral activities.</li>
+                  <li><strong>Secret Society Membership:</strong> Affiliation with or membership in any secret society or cult organization.</li>
+                  <li><strong>Other Constitutional Malpractices:</strong> Any other electoral malpractice prohibited under the EHSA-UI Constitution.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 6. Schedule of Sanctions -->
+            <article class="accordion-item" data-guideline-item>
+              <h3 class="sr-only">Schedule of Sanctions</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="panel-sanctions"
+                id="trigger-sanctions"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">06</span>
+                  <span class="accordion-title">Schedule of Sanctions</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-sanctions" role="region" aria-labelledby="trigger-sanctions" hidden>
+                <ul class="rule-list rule-list--danger">
+                  <li><strong>Official Warning &amp; Query:</strong> Formal written warning and query requiring a response within <strong>24 hours</strong>.</li>
+                  <li><strong>Immediate Disqualification:</strong> Instant removal of an offending aspirant from the electoral race.</li>
+                  <li><strong>Nullification of Results:</strong> Cancellation of votes or election outcomes tainted by electoral malpractice.</li>
+                  <li><strong>Electoral Ban:</strong> Prohibition from contesting or participating in elections in subsequent academic sessions.</li>
+                  <li><strong>Institutional Referral:</strong> Escalation and referral to the <strong>Staff Adviser &amp; Head of Department (HOD)</strong> for further disciplinary action.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 7. Ballot Counting & Winning Criteria -->
+            <article class="accordion-item" data-guideline-item>
+              <h3 class="sr-only">Ballot Counting &amp; Winning Criteria</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="panel-counting"
+                id="trigger-counting"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">07</span>
+                  <span class="accordion-title">Ballot Counting &amp; Winning Criteria</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-counting" role="region" aria-labelledby="trigger-counting" hidden>
+                <ul class="rule-list">
+                  <li>
+                    <strong>Immediate Venue Counting:</strong> Ballots shall be counted openly and immediately at the election venue upon the close of polls.
+                  </li>
+                  <li>
+                    <strong>Contested Seats:</strong> Determined by a <strong>simple majority</strong> of valid votes cast.
+                  </li>
+                  <li>
+                    <strong>Unopposed Aspirants:</strong> An unopposed aspirant must obtain at least a <strong>two-thirds (2/3) affirmative majority</strong> of total votes cast to be declared duly elected <em>(Art. 8 Sec. 3 Item 17)</em>.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 8. Complaints, Petitions & Dispute Resolution -->
+            <article class="accordion-item" data-guideline-item>
+              <h3 class="sr-only">Complaints, Petitions &amp; Dispute Resolution</h3>
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="panel-petitions"
+                id="trigger-petitions"
+              >
+                <span class="accordion-trigger-left">
+                  <span class="accordion-index" aria-hidden="true">08</span>
+                  <span class="accordion-title">Complaints, Petitions &amp; Dispute Resolution</span>
+                </span>
+                <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-panel" id="panel-petitions" role="region" aria-labelledby="trigger-petitions" hidden>
+                <ol class="dispute-steps">
+                  <li class="dispute-step">
+                    <span class="dispute-step-num" aria-hidden="true">1</span>
+                    <div>
+                      <strong>Initial Written Petition to EHSIEC:</strong> Any aggrieved party must submit a written petition to EHSIEC within <strong>24 hours</strong> of result announcement.
+                    </div>
+                  </li>
+                  <li class="dispute-step">
+                    <span class="dispute-step-num" aria-hidden="true">2</span>
+                    <div>
+                      <strong>Appeal to EHSA-RC:</strong> Appeals against EHSIEC&rsquo;s decision shall be submitted to the <strong>EHSA Representative Council (EHSA-RC)</strong> within <strong>48 hours</strong> of EHSIEC&rsquo;s decision. The ruling of EHSA-RC or its Electoral Petitions Committee is <strong>final</strong>.
+                    </div>
+                  </li>
+                  <li class="dispute-step">
+                    <span class="dispute-step-num" aria-hidden="true">3</span>
+                    <div>
+                      <strong>Adherence to Due Process:</strong> Any person who bypasses this constitutional channel forfeits the right to a hearing.
+                    </div>
+                  </li>
+                  <li class="dispute-step">
+                    <span class="dispute-step-num" aria-hidden="true">4</span>
+                    <div>
+                      <strong>Supremacy of the Constitution:</strong> <strong>The EHSA-UI Constitution remains supreme.</strong>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </article>
+          </div>
+
+          <div class="empty-state" id="guidelines-empty" hidden>
+            <h3>No guideline sections match your search</h3>
+            <p>Try searching for terms like &ldquo;CGPA&rdquo;, &ldquo;screening&rdquo;, &ldquo;400L&rdquo;, &ldquo;unopposed&rdquo;, or &ldquo;petition&rdquo;.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-reset-guidelines">
+              Clear Guideline Search
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Official Sign-Off & Footer -->
+    <footer class="site-footer" id="commission-signoff">
+      <div class="container">
+        <h2 class="footer-signoff-heading">Official Commission Sign-Off &middot; EHSIEC 2025/2026</h2>
+        <div class="signoff-grid" id="signoff-grid">
+          <div class="signoff-card">
+            <p class="signoff-name">Commissioner Ogundele Olamilekan</p>
+            <p class="signoff-role">Chairman, EHSIEC 2025/2026</p>
+          </div>
+          <div class="signoff-card">
+            <p class="signoff-name">Commissioner Gbolagede Oluwakemi</p>
+            <p class="signoff-role">Secretary, EHSIEC 2025/2026</p>
+          </div>
+          <div class="signoff-card">
+            <p class="signoff-name">Hikmah</p>
+            <p class="signoff-role">Public Relations Officer (PRO), EHSIEC 2025/2026</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-motto" id="footer-motto">Signed: EHSIEC | The EHSA-UI Constitution Remains Supreme.</p>
+          <div class="footer-links-right">
+            <a href="screening.html" class="footer-admin-link">General Screening Scores</a>
+            <a href="admin.html" class="footer-admin-link" id="footer-admin-link">EHSIEC Admin</a>
+            <a href="#top" class="footer-top-link">
+              Back to top
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Candidate Manifesto Modal -->
+    <div
+      class="modal-backdrop"
+      id="manifesto-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-candidate-name"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog" role="document">
+        <div class="modal-header">
+          <div class="modal-header-identity">
+            <div class="candidate-avatar" id="modal-avatar" aria-hidden="true"></div>
+            <div>
+              <h2 class="modal-title" id="modal-candidate-name">Candidate Name</h2>
+              <p class="modal-subtitle" id="modal-candidate-portfolio">Portfolio</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            id="modal-close-btn"
+            aria-label="Close manifesto popup"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body" id="modal-body-content"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary btn-sm" id="modal-done-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accessible Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="data/portal-data.js"></script>
+    <script src="data-store.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

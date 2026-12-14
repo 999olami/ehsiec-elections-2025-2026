@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EHSIEC Admin Console | EHSA-UI 2025/2026 General Elections Portal</title>
+    <meta
+      name="description"
+      content="EHSIEC Electoral Commission Admin Console for managing election dates, nomination details, screening scores, candidate citations, and post-screening manifestos."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#14532d" />
+    <link rel="icon" type="image/png" href="assets/ehsa-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="Return to EHSIEC Portal">
+          <img
+            src="assets/ehsa-logo.png"
+            alt="EHSA-UI Official Emblem"
+            class="brand-logo"
+            width="44"
+            height="44"
+          />
+          <span class="brand-text">
+            <span class="brand-name">EHSIEC Admin Console</span>
+            <span class="brand-sub">EHSA-UI 2025/2026 General Elections</span>
+          </span>
+        </a>
+
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <a href="index.html" class="btn btn-secondary btn-sm">View Portal</a>
+          <a href="screening.html" class="btn btn-secondary btn-sm">Screening Sheet</a>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="admin-logout-btn" hidden>
+            Lock Admin
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Passcode Login Gate -->
+    <main id="admin-gate" class="admin-gate-wrap">
+      <div class="container">
+        <form class="admin-gate-card" id="admin-login-form">
+          <p class="section-kicker" style="margin-bottom: 0.35rem;">Authorized Commissioners Only</p>
+          <h1>EHSIEC Admin Sign-In</h1>
+          <p>
+            Enter the Commission admin passcode to edit electoral dates, enter screening scores, upload citations and manifestos, and publish updates.
+          </p>
+
+          <div class="field-group">
+            <label for="admin-passcode-input" class="field-label">Admin Passcode</label>
+            <input
+              type="password"
+              id="admin-passcode-input"
+              class="form-input"
+              placeholder="Enter EHSIEC passcode"
+              autocomplete="current-password"
+              required
+            />
+            <span class="field-help" id="admin-login-error" style="color: var(--danger-text);" hidden>
+              Incorrect passcode. Please try again.
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;" id="admin-login-btn">
+            Unlock Admin Console
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- Unlocked Admin Workspace -->
+    <div id="admin-workspace" hidden>
+      <div class="admin-action-bar">
+        <div class="container admin-action-bar-inner">
+          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+            <span class="badge badge--upcoming" id="admin-sync-badge">Synced with Published Data</span>
+            <span class="badge badge--locked" id="admin-manifesto-state-badge">Manifestos Locked (Pre-Screening)</span>
+          </div>
+
+          <div class="admin-action-buttons">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-save-draft">
+              Save Draft &amp; Preview
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-download-json">
+              Download portal-data.json
+            </button>
+            <button type="button" class="btn btn-emerald btn-sm" id="btn-publish-github-top">
+              Publish Live to GitHub
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" id="btn-discard-draft" hidden>
+              Discard Draft
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main class="section" style="padding-top: 1.75rem;">
+        <div class="container">
+          <!-- Admin Navigation Tabs -->
+          <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-admin-tab="screening">
+              1. Screening &amp; Scores
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="candidates">
+              2. Candidates, Manifestos &amp; Citations
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="timetable">
+              3. Dates &amp; Timetable
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="settings">
+              4. Nomination, Payment &amp; Portal Info
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-admin-tab="publish">
+              5. GitHub Live Publish
+            </button>
+          </div>
+
+          <!-- TAB 1: Screening Release & Bulk Scores -->
+          <section class="admin-tab-panel" id="tab-panel-screening">
+            <div class="switch-card">
+              <div>
+                <h2 style="font-size: 1.05rem; color: var(--green-900); margin-bottom: 0.25rem;">
+                  Post-Screening Release Switch
+                </h2>
+                <p style="margin: 0; font-size: 0.88rem; color: var(--ink-700);">
+                  When turned <strong>ON</strong>, official screening scores appear publicly on the General Screening Sheet and individual candidate pages, and <strong>Manifestos automatically unlock</strong> for aspirants scoring at or above the pass mark (51%+).
+                </p>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="toggle-results-published" />
+                <span id="toggle-results-label">Screening Results Published (Unlock Manifestos)</span>
+              </label>
+            </div>
+
+            <div class="switch-card" style="background: var(--gold-50); border-color: var(--gold-500);">
+              <div>
+                <h2 style="font-size: 1.05rem; color: var(--gold-900); margin-bottom: 0.25rem;">
+                  Press Screening Release Switch (Executive Council Only)
+                </h2>
+                <p style="margin: 0; font-size: 0.88rem; color: var(--ink-700);">
+                  Press Screening applies strictly to <strong>Executive Council</strong> aspirants. Toggle <strong>ON</strong> when Press Screening outcomes/scores are ready to display publicly.
+                </p>
+              </div>
+              <label class="switch-control" style="color: var(--gold-900);">
+                <input type="checkbox" id="toggle-press-published" />
+                <span>Press Screening Results Published</span>
+              </label>
+            </div>
+
+            <div class="card-panel">
+              <h2 class="card-panel-title">Screening Parameters</h2>
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="sc-date-label" class="field-label">EHSIEC Screening Date Label</label>
+                  <input type="text" id="sc-date-label" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="sc-pass-threshold" class="field-label">Qualification Pass Mark (%)</label>
+                  <input type="number" id="sc-pass-threshold" class="form-input" min="1" max="100" />
+                  <span class="field-help">EHSA-UI Constitutional rule: above 50% (51% and above).</span>
+                </div>
+                <div class="field-group">
+                  <label for="sc-press-date-label" class="field-label">Press Screening Date (Executive Council Only)</label>
+                  <input type="text" id="sc-press-date-label" class="form-input" placeholder="e.g., TBA or December 28, 2026 (4:00 PM)" />
+                </div>
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="sc-general-notice" class="field-label">Pre-Screening Banner Message</label>
+                <textarea id="sc-general-notice" class="form-textarea" style="min-height: 70px;"></textarea>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-panel-title">
+                <span>General Screening Score Entry (All Aspirants)</span>
+                <a href="screening.html" class="btn btn-secondary btn-sm">Preview General Sheet &rarr;</a>
+              </div>
+              <p style="margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-600);">
+                Enter each aspirant&rsquo;s EHSIEC screening score (0&ndash;100) and remarks below. The <strong>Press Score (%)</strong> column is enabled for <strong>Executive Council</strong> aspirants only.
+              </p>
+              <div class="results-table-wrap">
+                <table class="results-table">
+                  <thead>
+                    <tr>
+                      <th>Aspirant &amp; Portfolio</th>
+                      <th>Council</th>
+                      <th style="width: 120px;">EHSIEC (%)</th>
+                      <th style="width: 125px;">Press (Exec %)</th>
+                      <th>Status</th>
+                      <th>Screening Remarks</th>
+                      <th>Rubric</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-bulk-scores-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: Candidates, Manifestos & Citations -->
+          <section class="admin-tab-panel" id="tab-panel-candidates" hidden>
+            <div class="card-panel">
+              <div class="card-panel-title">
+                <span>Registered Aspirants (<span id="admin-cand-count">0</span>)</span>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-candidate">
+                  + Add New Aspirant
+                </button>
+              </div>
+              <div class="admin-list" id="admin-candidates-list"></div>
+            </div>
+
+            <!-- Candidate Editor Form -->
+            <div class="card-panel" id="candidate-editor-panel" hidden>
+              <div class="card-panel-title">
+                <span id="candidate-editor-heading">Edit Aspirant</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-close-candidate-editor">
+                  Close Editor
+                </button>
+              </div>
+
+              <form id="candidate-editor-form">
+                <input type="hidden" id="ce-id" />
+
+                <h3 class="modal-section-label">1. Aspirant Identity &amp; Office</h3>
+                <div class="admin-grid-2">
+                  <div class="field-group">
+                    <label for="ce-name" class="field-label">Full Name *</label>
+                    <input type="text" id="ce-name" class="form-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="ce-portfolio" class="field-label">Portfolio / Office *</label>
+                    <input type="text" id="ce-portfolio" class="form-input" placeholder="e.g., President, Director of Welfare, 300L Representative" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="ce-category" class="field-label">Council Category</label>
+                    <select id="ce-category" class="form-select">
+                      <option value="Executive Council">Executive Council</option>
+                      <option value="Legislative Council (EHSA-RC)">Legislative Council (EHSA-RC)</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="ce-level" class="field-label">Current Academic Level</label>
+                    <input type="text" id="ce-level" class="form-input" placeholder="e.g., 400L, 200L, PG Track 1" />
+                  </div>
+                  <div class="field-group">
+                    <label for="ce-service-level" class="field-label">Service Level / Constituency Tag</label>
+                    <input type="text" id="ce-service-level" class="form-input" placeholder="e.g., Serving at 500L" />
+                  </div>
+                  <div class="field-group">
+                    <label for="ce-constituency" class="field-label">Constituency</label>
+                    <input type="text" id="ce-constituency" class="form-input" placeholder="e.g., Department-Wide or 300L Undergraduate (2 Seats)" />
+                  </div>
+                </div>
+
+                <div class="admin-grid-2">
+                  <div class="field-group">
+                    <label for="ce-tagline" class="field-label">Campaign Tagline / Slogan</label>
+                    <input type="text" id="ce-tagline" class="form-input" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Entry Flag</label>
+                    <label class="switch-control" style="padding-top: 0.45rem;">
+                      <input type="checkbox" id="ce-is-sample" />
+                      <span>Mark as "Sample Entry — Update After Screening"</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="ce-bio" class="field-label">Short Aspirant Bio</label>
+                  <textarea id="ce-bio" class="form-textarea" style="min-height: 72px;"></textarea>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">Candidate Portrait Photo (Optional)</label>
+                  <div class="upload-box">
+                    <div>
+                      <input type="file" id="ce-photo-upload" accept="image/png,image/jpeg,image/webp" />
+                      <div class="field-help" id="ce-photo-status">No photo uploaded (displays initials monogram).</div>
+                    </div>
+                    <button type="button" class="btn btn-danger-outline btn-sm" id="ce-photo-clear" hidden>Remove Photo</button>
+                  </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;" />
+
+                <h3 class="modal-section-label">2. Screening Score &amp; Assessment Breakdown</h3>
+                <div class="admin-grid-2">
+                  <div class="field-group">
+                    <label for="ce-score" class="field-label">Total Screening Score (0–100%)</label>
+                    <input type="number" id="ce-score" class="form-input" min="0" max="100" step="0.5" placeholder="Leave blank if pending" />
+                    <span class="field-help">51% and above qualifies; 50% and below does not qualify.</span>
+                  </div>
+                  <div class="field-group">
+                    <label for="ce-remarks" class="field-label">EHSIEC Panel Remarks</label>
+                    <input type="text" id="ce-remarks" class="form-input" placeholder="e.g., Cleared by EHSIEC after verification of dues and CGPA." />
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4rem;">
+                    <span class="field-label">Score Breakdown Criteria</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="ce-auto-sum-btn">
+                      Sum Breakdown into Total Score
+                    </button>
+                  </div>
+                  <div id="ce-breakdown-rows" class="admin-list"></div>
+                </div>
+
+                <div id="ce-press-section" style="margin-top: 1.15rem; padding: 1rem; border-radius: var(--radius-md); background: var(--gold-50); border: 1px solid var(--gold-200);">
+                  <h4 class="modal-section-label" style="color: var(--gold-900); margin-bottom: 0.65rem;">Press Screening (Executive Council Aspirants Only)</h4>
+                  <div class="admin-grid-2">
+                    <div class="field-group">
+                      <label for="ce-press-score" class="field-label">Press Screening Score (0–100%, optional)</label>
+                      <input type="number" id="ce-press-score" class="form-input" min="0" max="100" step="0.5" placeholder="Leave blank if pending" />
+                    </div>
+                    <div class="field-group">
+                      <label for="ce-press-status" class="field-label">Press Screening Status</label>
+                      <select id="ce-press-status" class="form-select">
+                        <option value="pending">Pending</option>
+                        <option value="cleared">Screened / Cleared</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field-group" style="margin-bottom: 0;">
+                    <label for="ce-press-remarks" class="field-label">Press Panel Remarks</label>
+                    <input type="text" id="ce-press-remarks" class="form-input" placeholder="Remarks from Press Screening panel..." />
+                  </div>
+                </div>
+                <p id="ce-press-na-note" class="field-help" hidden style="margin-top: 0.75rem;">
+                  <strong>Press Screening:</strong> Not applicable — Press Screening is for Executive Council aspirants only.
+                </p>
+
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;" />
+
+                <h3 class="modal-section-label">3. Official Candidate Citation (Text &amp; File Upload)</h3>
+                <div class="field-group">
+                  <label for="ce-citation-text" class="field-label">Citation Text</label>
+                  <textarea id="ce-citation-text" class="form-textarea" style="min-height: 110px;" placeholder="Paste or type the official biographical citation read for this candidate..."></textarea>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Upload Citation Document (.pdf, .txt, .md)</label>
+                  <div class="upload-box">
+                    <div>
+                      <input type="file" id="ce-citation-upload" accept=".pdf,.txt,.md,application/pdf,text/plain" />
+                      <div class="field-help" id="ce-citation-file-status">No file attached. Uploading .txt/.md also fills the text box above.</div>
+                    </div>
+                    <button type="button" class="btn btn-danger-outline btn-sm" id="ce-citation-file-clear" hidden>Remove File</button>
+                  </div>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;" />
+
+                <h3 class="modal-section-label">4. Candidate Manifesto (Unlocks Automatically After Screening)</h3>
+                <div class="field-group">
+                  <label for="ce-vision" class="field-label">Vision Statement</label>
+                  <textarea id="ce-vision" class="form-textarea" style="min-height: 70px;"></textarea>
+                </div>
+                <div class="field-group">
+                  <label for="ce-manifesto-summary" class="field-label">Short Manifesto Summary</label>
+                  <textarea id="ce-manifesto-summary" class="form-textarea" style="min-height: 70px;"></textarea>
+                </div>
+
+                <div class="field-group">
+                  <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.45rem;">
+                    <span class="field-label">Structured Manifesto Agenda Points</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="ce-add-point-btn">+ Add Agenda Point</button>
+                  </div>
+                  <div id="ce-manifesto-points-list" class="admin-list"></div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label">Upload Full Manifesto Document (.pdf, .txt, .md)</label>
+                  <div class="upload-box">
+                    <div>
+                      <input type="file" id="ce-manifesto-upload" accept=".pdf,.txt,.md,application/pdf,text/plain" />
+                      <div class="field-help" id="ce-manifesto-file-status">No manifesto file attached. Only shown to voters after screening clearance (51%+).</div>
+                    </div>
+                    <button type="button" class="btn btn-danger-outline btn-sm" id="ce-manifesto-file-clear" hidden>Remove File</button>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem;">
+                  <button type="submit" class="btn btn-primary">Save Aspirant Changes</button>
+                  <button type="button" class="btn btn-secondary" id="btn-cancel-candidate-editor">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- TAB 3: Dates & Electoral Timetable -->
+          <section class="admin-tab-panel" id="tab-panel-timetable" hidden>
+            <div class="card-panel">
+              <div class="card-panel-title">
+                <span>Electoral Timetable &amp; Key Dates</span>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-milestone">
+                  + Add Timetable Event
+                </button>
+              </div>
+              <div class="field-group">
+                <label for="tt-notice-input" class="field-label">Schedule Notice Banner</label>
+                <textarea id="tt-notice-input" class="form-textarea" style="min-height: 68px;"></textarea>
+              </div>
+
+              <div class="admin-list" id="admin-timetable-list"></div>
+            </div>
+          </section>
+
+          <!-- TAB 4: Nomination, Payment & Portal Settings -->
+          <section class="admin-tab-panel" id="tab-panel-settings" hidden>
+            <div class="card-panel">
+              <h2 class="card-panel-title">Nomination Form &amp; Payment Details</h2>
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="set-nom-headline" class="field-label">Notice Card Headline</label>
+                  <input type="text" id="set-nom-headline" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-window" class="field-label">Sales Window Display Label</label>
+                  <input type="text" id="set-nom-window" class="form-input" placeholder="e.g., December 9 – 23, 2026" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-start" class="field-label">Sales Start Date (Badge Auto-Status)</label>
+                  <input type="date" id="set-nom-start" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-end" class="field-label">Sales End Date (Badge Auto-Status)</label>
+                  <input type="date" id="set-nom-end" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-bank" class="field-label">Bank Name</label>
+                  <input type="text" id="set-nom-bank" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-account-num" class="field-label">Account Number</label>
+                  <input type="text" id="set-nom-account-num" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-account-name" class="field-label">Account Name</label>
+                  <input type="text" id="set-nom-account-name" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-sms" class="field-label">SMS / Proof Phone Number</label>
+                  <input type="text" id="set-nom-sms" class="form-input" placeholder="08033229158" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nom-whatsapp" class="field-label">WhatsApp Number (International, no +)</label>
+                  <input type="text" id="set-nom-whatsapp" class="form-input" placeholder="2348033229158" />
+                </div>
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="set-nom-steps" class="field-label">How to Obtain Form Steps (one step per line)</label>
+                <textarea id="set-nom-steps" class="form-textarea"></textarea>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <h2 class="card-panel-title">Portal Text &amp; Commission Sign-Off</h2>
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="set-portal-title" class="field-label">Portal Main Title</label>
+                  <input type="text" id="set-portal-title" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-portal-eyebrow" class="field-label">Commission Full Name</label>
+                  <input type="text" id="set-portal-eyebrow" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-portal-assoc" class="field-label">Association Name</label>
+                  <input type="text" id="set-portal-assoc" class="form-input" />
+                </div>
+                <div class="field-group">
+                  <label for="set-footer-motto" class="field-label">Footer Motto</label>
+                  <input type="text" id="set-footer-motto" class="form-input" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="set-portal-desc" class="field-label">Hero Description</label>
+                <textarea id="set-portal-desc" class="form-textarea" style="min-height: 74px;"></textarea>
+              </div>
+
+              <div class="field-group">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                  <span class="field-label">Official Sign-Off Commissioners</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-add-signoff">+ Add Official</button>
+                </div>
+                <div class="admin-list" id="admin-signoff-list"></div>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <h2 class="card-panel-title">Change Admin Passcode</h2>
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="set-new-passcode" class="field-label">New Passcode</label>
+                  <input type="password" id="set-new-passcode" class="form-input" placeholder="Minimum 6 characters" />
+                </div>
+                <div class="field-group" style="align-self: end;">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-update-passcode">
+                    Update Passcode Hash
+                  </button>
+                </div>
+              </div>
+              <p class="field-help" style="margin: 0;">
+                Passcodes are stored as SHA-256 hashes inside <code>portal-data.json</code>. Publish or download updated data after changing.
+              </p>
+            </div>
+          </section>
+
+          <!-- TAB 5: GitHub Auto-Publish -->
+          <section class="admin-tab-panel" id="tab-panel-publish" hidden>
+            <div class="card-panel">
+              <h2 class="card-panel-title">One-Click Publish to GitHub &amp; Netlify</h2>
+              <p style="margin: 0 0 1rem; color: var(--ink-600); font-size: 0.92rem;">
+                Connect a fine-grained GitHub Personal Access Token scoped strictly to your portal repository. Clicking <strong>Publish Live to GitHub</strong> commits <code>data/portal-data.json</code>, <code>data/portal-data.js</code>, and any uploaded PDFs/images directly to GitHub, which triggers an automatic Netlify deploy in ~15 seconds.
+              </p>
+
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="gh-owner" class="field-label">GitHub Username / Owner</label>
+                  <input type="text" id="gh-owner" class="form-input" value="999olami" />
+                </div>
+                <div class="field-group">
+                  <label for="gh-repo" class="field-label">Repository Name</label>
+                  <input type="text" id="gh-repo" class="form-input" value="ehsiec-elections-2025-2026" />
+                </div>
+                <div class="field-group">
+                  <label for="gh-branch" class="field-label">Branch</label>
+                  <input type="text" id="gh-branch" class="form-input" value="main" />
+                </div>
+                <div class="field-group">
+                  <label for="gh-token" class="field-label">GitHub Fine-Grained Token (stored only in this browser)</label>
+                  <input type="password" id="gh-token" class="form-input" placeholder="github_pat_..." autocomplete="off" />
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.5rem;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-gh-save-settings">
+                  Save GitHub Settings Locally
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-gh-test">
+                  Test Repository Connection
+                </button>
+                <button type="button" class="btn btn-emerald btn-sm" id="btn-gh-publish-now">
+                  Publish Live to GitHub Now
+                </button>
+              </div>
+
+              <div class="publish-log" id="gh-publish-log" hidden></div>
+
+              <div class="rule-callout rule-callout--gold" style="margin-top: 1.25rem;">
+                <strong>How to create your token (1 minute):</strong> On GitHub go to <em>Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Fine-grained tokens &rarr; Generate new token</em>, select <strong>Only select repositories &rarr; ehsiec-elections-2025-2026</strong>, grant <strong>Contents: Read and write</strong>, and paste it above. Your token is never committed to the repo.
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <h2 class="card-panel-title">Manual Export (Netlify Drop / Offline Backup)</h2>
+              <p style="margin: 0 0 1rem; color: var(--ink-600); font-size: 0.9rem;">
+                Not using GitHub API publishing? Download the updated data files below, place them inside your <code>ehsiec-portal/data/</code> folder, and re-upload to GitHub or Netlify Drop.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-export-json-2">
+                  Download data/portal-data.json
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-js-2">
+                  Download data/portal-data.js
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="data/portal-data.js"></script>
+    <script src="data-store.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

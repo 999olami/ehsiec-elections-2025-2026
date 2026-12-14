@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>General Screening Scores | EHSA-UI 2025/2026 General Elections Portal</title>
+    <meta
+      name="description"
+      content="Official EHSIEC General Screening Scores Sheet for all aspirants in the EHSA-UI 2025/2026 General Elections. Minimum qualification threshold: 51% and above."
+    />
+    <meta name="theme-color" content="#14532d" />
+    <link rel="icon" type="image/png" href="assets/ehsa-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="EHSIEC Portal Home">
+          <img
+            src="assets/ehsa-logo.png"
+            alt="EHSA-UI Official Emblem"
+            class="brand-logo"
+            width="44"
+            height="44"
+          />
+          <span class="brand-text">
+            <span class="brand-name">EHSIEC · EHSA-UI</span>
+            <span class="brand-sub">2025/2026 General Elections</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="index.html#candidates" class="nav-link">Candidates</a>
+          <a href="screening.html" class="nav-link is-active" aria-current="page">Screening Scores</a>
+          <a href="index.html#timetable" class="nav-link">Timetable</a>
+          <a href="index.html#guidelines" class="nav-link">Guidelines</a>
+          <a href="index.html#nomination-form" class="nav-link nav-link--cta">Obtain Form</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Portal Home</a></li>
+          <li><a href="index.html#candidates" class="mobile-nav-link">Candidates &amp; Manifestos</a></li>
+          <li><a href="screening.html" class="mobile-nav-link is-active">General Screening Scores</a></li>
+          <li><a href="index.html#timetable" class="mobile-nav-link">Timetable</a></li>
+          <li><a href="index.html#guidelines" class="mobile-nav-link">Guidelines</a></li>
+          <li><a href="admin.html" class="mobile-nav-link">EHSIEC Admin Console</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="subpage-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Elections Portal</a>
+            <span aria-hidden="true">/</span>
+            <span>General Screening Scores</span>
+          </nav>
+
+          <div class="subpage-hero-row">
+            <div>
+              <p class="hero-eyebrow">Official EHSIEC Composite Results Sheet</p>
+              <h1 class="subpage-title">General Screening Scores (All Aspirants)</h1>
+              <p class="subpage-desc" id="screening-hero-desc">
+                Combined screening scores for Executive Council and EHSA Representative Council (EHSA-RC) aspirants. Constitutional pass mark: above 50% (51% and above).
+              </p>
+            </div>
+            <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+              <button type="button" class="btn btn-gold btn-sm" id="print-results-btn">
+                Print / Save PDF
+              </button>
+              <a href="index.html#candidates" class="btn btn-hero-outline btn-sm">
+                &larr; Candidates Directory
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="notice-banner" id="screening-status-banner">
+            <svg class="notice-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div id="screening-status-banner-text">
+              Loading official screening status...
+            </div>
+          </div>
+
+          <!-- Summary KPI Cards -->
+          <div class="kpi-grid" id="screening-kpi-grid">
+            <article class="kpi-card">
+              <p class="kpi-label">Total Aspirants</p>
+              <p class="kpi-value" id="kpi-total">0</p>
+              <p class="kpi-note">Executive &amp; EHSA-RC</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Qualified (51%+)</p>
+              <p class="kpi-value kpi-value--emerald" id="kpi-qualified">0</p>
+              <p class="kpi-note">Cleared for Manifesto &amp; Ballot</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Not Qualified (&le;50%)</p>
+              <p class="kpi-value kpi-value--danger" id="kpi-disqualified">0</p>
+              <p class="kpi-note">Below pass threshold</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Average Score</p>
+              <p class="kpi-value" id="kpi-average">&mdash;</p>
+              <p class="kpi-note" id="kpi-average-note">Pending screening release</p>
+            </article>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="directory-controls no-print" aria-label="Filter screening scores">
+            <div class="category-tabs" role="tablist" aria-label="Filter by council">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-council="All">
+                All Councils <span class="tab-count" id="sc-count-all">0</span>
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-council="Executive Council">
+                Executive Council <span class="tab-count" id="sc-count-exec">0</span>
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-council="Legislative Council (EHSA-RC)">
+                Legislative Council (EHSA-RC) <span class="tab-count" id="sc-count-rc">0</span>
+              </button>
+            </div>
+
+            <div class="filter-row" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+              <div class="input-wrap">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <label for="screening-search" class="sr-only">Search aspirant or portfolio</label>
+                <input
+                  type="search"
+                  id="screening-search"
+                  class="form-input form-input--icon"
+                  placeholder="Search aspirant, portfolio, or level..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div>
+                <label for="screening-verdict-filter" class="sr-only">Filter by screening status</label>
+                <select id="screening-verdict-filter" class="form-select">
+                  <option value="All">All Screening Statuses</option>
+                  <option value="qualified">Qualified (51% &amp; Above)</option>
+                  <option value="disqualified">Not Qualified (50% &amp; Below)</option>
+                  <option value="pending">Pending Screening</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="screening-sort" class="sr-only">Sort results</label>
+                <select id="screening-sort" class="form-select">
+                  <option value="score-desc">Sort: Highest Score First</option>
+                  <option value="score-asc">Sort: Lowest Score First</option>
+                  <option value="portfolio">Sort: Portfolio (A–Z)</option>
+                  <option value="name">Sort: Aspirant Name (A–Z)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta" aria-live="polite">
+            <span id="screening-results-count">Showing 0 aspirants</span>
+            <span class="score-threshold-caption">Gold marker on score bar indicates the mandatory <strong>51%</strong> EHSIEC pass threshold.</span>
+          </div>
+
+          <div class="results-table-wrap">
+            <table class="results-table" id="screening-results-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Aspirant</th>
+                  <th>Portfolio &amp; Level</th>
+                  <th>Council</th>
+                  <th>EHSIEC Screening</th>
+                  <th>Press Screening (Exec)</th>
+                  <th>Status</th>
+                  <th class="no-print">Profile</th>
+                </tr>
+              </thead>
+              <tbody id="screening-results-body"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="screening-empty" hidden style="margin-top: 1rem;">
+            <h3>No matching screening records</h3>
+            <p>Adjust your search or status filters to view all aspirants.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <h2 class="footer-signoff-heading">Official Commission Sign-Off &middot; EHSIEC 2025/2026</h2>
+        <div class="signoff-grid" id="signoff-grid"></div>
+        <div class="footer-bottom">
+          <p class="footer-motto" id="footer-motto">Signed: EHSIEC | The EHSA-UI Constitution Remains Supreme.</p>
+          <div class="footer-links-right">
+            <a href="index.html" class="footer-admin-link">Portal Home</a>
+            <a href="admin.html" class="footer-admin-link">EHSIEC Admin</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="data/portal-data.js"></script>
+    <script src="data-store.js"></script>
+    <script src="screening.js"></script>
+  </body>
+</html>

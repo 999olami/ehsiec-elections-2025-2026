@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidate Screening Score, Citation &amp; Manifesto | EHSIEC</title>
+    <meta
+      name="description"
+      content="Individual candidate screening score breakdown, official citation, and post-screening manifesto published by EHSIEC for the EHSA-UI 2025/2026 General Elections."
+    />
+    <meta name="theme-color" content="#14532d" />
+    <link rel="icon" type="image/png" href="assets/ehsa-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="EHSIEC Portal Home">
+          <img
+            src="assets/ehsa-logo.png"
+            alt="EHSA-UI Official Emblem"
+            class="brand-logo"
+            width="44"
+            height="44"
+          />
+          <span class="brand-text">
+            <span class="brand-name">EHSIEC · EHSA-UI</span>
+            <span class="brand-sub">2025/2026 General Elections</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="index.html#candidates" class="nav-link is-active">Candidates</a>
+          <a href="screening.html" class="nav-link">Screening Scores</a>
+          <a href="index.html#timetable" class="nav-link">Timetable</a>
+          <a href="index.html#guidelines" class="nav-link">Guidelines</a>
+          <a href="index.html#nomination-form" class="nav-link nav-link--cta">Obtain Form</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Portal Home</a></li>
+          <li><a href="index.html#candidates" class="mobile-nav-link">Candidates &amp; Manifestos</a></li>
+          <li><a href="screening.html" class="mobile-nav-link">General Screening Scores</a></li>
+          <li><a href="index.html#guidelines" class="mobile-nav-link">Guidelines</a></li>
+          <li><a href="admin.html" class="mobile-nav-link">EHSIEC Admin Console</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="subpage-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Elections Portal</a>
+            <span aria-hidden="true">/</span>
+            <a href="screening.html">Screening Scores</a>
+            <span aria-hidden="true">/</span>
+            <span id="crumb-candidate-name">Aspirant Profile</span>
+          </nav>
+
+          <div class="profile-hero-inner" id="profile-hero-inner"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="profile-grid" id="candidate-profile-content"></div>
+
+          <div class="card-panel no-print" id="other-candidates-panel" style="margin-top: 2rem;">
+            <div class="card-panel-title">
+              <span>Inspect Another Aspirant&rsquo;s Screening Score</span>
+              <a href="screening.html" class="btn btn-primary btn-sm">View All Scores Together &rarr;</a>
+            </div>
+            <div class="category-tabs" id="candidate-switcher-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <h2 class="footer-signoff-heading">Official Commission Sign-Off &middot; EHSIEC 2025/2026</h2>
+        <div class="signoff-grid" id="signoff-grid"></div>
+        <div class="footer-bottom">
+          <p class="footer-motto" id="footer-motto">Signed: EHSIEC | The EHSA-UI Constitution Remains Supreme.</p>
+          <div class="footer-links-right">
+            <a href="screening.html" class="footer-admin-link">General Screening Scores</a>
+            <a href="admin.html" class="footer-admin-link">EHSIEC Admin</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="data/portal-data.js"></script>
+    <script src="data-store.js"></script>
+    <script src="candidate.js"></script>
+  </body>
+</html>
