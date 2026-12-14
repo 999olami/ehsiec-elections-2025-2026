@@ -96,8 +96,8 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "accreditation",
       "title": "Voters Accreditation",
-      "dateLabel": "December 9 – 23, 2026",
-      "startDate": "2026-12-09",
+      "dateLabel": "December 10 – 23, 2026",
+      "startDate": "2026-12-10",
       "endDate": "2026-12-23",
       "isTba": false,
       "highlight": false,
