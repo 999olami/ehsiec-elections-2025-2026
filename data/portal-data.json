@@ -75,20 +75,20 @@
     {
       "id": "campaign-ban",
       "title": "Lifting of Campaign Ban",
-      "dateLabel": "December 1, 2026",
-      "startDate": "2026-12-08",
-      "endDate": "2026-12-08",
-      "isTba": true,
-      "highlight": false,
+      "dateLabel": "December 9, 2026",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-29",
+      "isTba": false,
+      "highlight": true,
       "description": "Official commencement of lawful and decorous electoral campaigning in accordance with EHSA-UI constitutional rules."
     },
     {
       "id": "form-sales",
       "title": "Sales of Nomination Forms",
-      "dateLabel": "December 1 – 23, 2026",
-      "startDate": "2026-12-09",
+      "dateLabel": "December 10 – 23, 2026",
+      "startDate": "2026-12-10",
       "endDate": "2026-12-23",
-      "isTba": true,
+      "isTba": false,
       "highlight": false,
       "description": "Purchase of Executive Council and EHSA-RC nomination forms via PalmPay (8033229158) with proof of payment sent via WhatsApp/SMS."
     },
@@ -98,7 +98,7 @@
       "dateLabel": "December 9 – 23, 2026",
       "startDate": "2026-12-09",
       "endDate": "2026-12-23",
-      "isTba": true,
+      "isTba": false,
       "highlight": false,
       "description": "Verification and accreditation of eligible undergraduate and postgraduate voters across the Department of Environmental Health Sciences."
     },
@@ -108,7 +108,7 @@
       "dateLabel": "December 28, 2026",
       "startDate": "2026-12-28",
       "endDate": "2026-12-28",
-      "isTba": true,
+      "isTba": false,
       "highlight": false,
       "description": "Mandatory screening before EHSIEC. Every aspirant must obtain a score above 50% (51% and above) to qualify for the ballot."
     },
@@ -128,7 +128,7 @@
       "dateLabel": "December 29, 2026",
       "startDate": "2026-12-29",
       "endDate": "2026-12-29",
-      "isTba": true,
+      "isTba": false,
       "highlight": false,
       "description": "Cleared candidates present their vision, plans, and manifestos publicly to members of EHSA-UI."
     },
@@ -138,7 +138,7 @@
       "dateLabel": "December 30, 2026",
       "startDate": "2026-12-30",
       "endDate": "2026-12-30",
-      "isTba": true,
+      "isTba": false,
       "highlight": true,
       "description": "Accredited voting followed immediately by transparent ballot counting at the election venue and official declaration of results."
     }
