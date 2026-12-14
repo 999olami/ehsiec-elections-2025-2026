@@ -27,11 +27,49 @@ window.EHSIEC_DEFAULT_DATA = {
     "accountName": "Karen Emike Bossey",
     "whatsappPhone": "2348033229158",
     "smsPhone": "08033229158",
+    "fees": [
+      {
+        "office": "President",
+        "category": "Executive Council",
+        "amount": "₦4,000"
+      },
+      {
+        "office": "Vice President & General Secretary",
+        "category": "Executive Council",
+        "amount": "₦3,500"
+      },
+      {
+        "office": "Other Executive Offices",
+        "category": "Executive Council",
+        "amount": "₦3,000"
+      },
+      {
+        "office": "Legislative Council (EHSA-RC)",
+        "category": "Representative Council",
+        "amount": "₦2,000"
+      }
+    ],
     "steps": [
       "Transfer the nomination fee to the official PalmPay account above (8033229158 — Karen Emike Bossey).",
       "Send your proof of payment via WhatsApp or SMS to 08033229158 along with your full name, level, and intended office.",
       "Ensure all departmental dues are settled with official Financial Secretary receipts ahead of Screening on December 28, 2026.",
       "Form Fees: President - ₦4,000 | Vice President & General Secretary — ₦3,500 | Other Executive Offices — ₦3,000 | Legislative Council (EHSA-RC) — ₦2,000."
+    ]
+  },
+  "accreditation": {
+    "isOpen": true,
+    "windowLabel": "December 9 – 23, 2026",
+    "headline": "2025/2026 Voters Accreditation Portal",
+    "notice": "All eligible undergraduate (100L–500L) and postgraduate students of the Department of Environmental Health Sciences, University of Ibadan must complete accreditation ahead of Election Day. Duplicate Matric Numbers are automatically blocked.",
+    "closedMessage": "Voters accreditation is currently closed. Please monitor official EHSIEC announcements or check the electoral timetable.",
+    "endpointUrl": "",
+    "levels": [
+      "100 Level",
+      "200 Level",
+      "300 Level",
+      "400 Level",
+      "500 Level",
+      "Postgraduate (MPH / MSc / PhD)"
     ]
   },
   "timetableNotice": "All dates published in this electoral timetable are subject to official EHSIEC updates. Aspirants and voters are advised to monitor official Commission announcements regularly.",

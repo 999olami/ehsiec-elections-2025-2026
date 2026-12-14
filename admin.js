@@ -1113,6 +1113,25 @@
   /* ------------------------------------------------------------------------
      TAB 4: Nomination, Payment & Portal Info
      ------------------------------------------------------------------------ */
+  function renderFeesEditor() {
+    const wrap = document.getElementById("admin-fees-list");
+    if (!wrap) return;
+    workingData.nomination = workingData.nomination || {};
+    const fees = Array.isArray(workingData.nomination.fees) ? workingData.nomination.fees : [];
+    wrap.innerHTML = fees
+      .map(function (fee, idx) {
+        return (
+          '<div class="admin-list-item">' +
+          '  <input type="text" class="form-input" style="flex: 1.5; min-width: 170px;" placeholder="Office / Position (e.g., President)" value="' + escapeHtml(fee.office || "") + '" data-fee-field="office" data-fee-idx="' + idx + '" />' +
+          '  <input type="text" class="form-input" style="flex: 1; min-width: 140px;" placeholder="Council (e.g., Executive Council)" value="' + escapeHtml(fee.category || "") + '" data-fee-field="category" data-fee-idx="' + idx + '" />' +
+          '  <input type="text" class="form-input" style="width: 120px; min-width: 105px;" placeholder="₦4,000" value="' + escapeHtml(fee.amount || "") + '" data-fee-field="amount" data-fee-idx="' + idx + '" />' +
+          '  <button type="button" class="btn btn-danger-outline btn-sm" data-fee-del="' + idx + '">Remove</button>' +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
   function renderSignoffEditor() {
     const wrap = document.getElementById("admin-signoff-list");
     if (!wrap) return;
@@ -1133,6 +1152,7 @@
   function renderSettingsTab() {
     const nom = workingData.nomination || {};
     const portal = workingData.portal || {};
+    const accred = workingData.accreditation || {};
     const setVal = function (id, val) {
       const el = document.getElementById(id);
       if (el) el.value = val || "";
@@ -1149,12 +1169,21 @@
     setVal("set-nom-whatsapp", nom.whatsappPhone);
     setVal("set-nom-steps", Array.isArray(nom.steps) ? nom.steps.join("\n") : "");
 
+    const accredOpenEl = document.getElementById("set-accred-open");
+    if (accredOpenEl) accredOpenEl.checked = accred.isOpen !== false;
+    setVal("set-accred-window", accred.windowLabel);
+    setVal("set-accred-headline", accred.headline);
+    setVal("set-accred-endpoint", accred.endpointUrl);
+    setVal("set-accred-notice", accred.notice);
+    setVal("set-accred-closed-msg", accred.closedMessage);
+
     setVal("set-portal-title", portal.title);
     setVal("set-portal-eyebrow", portal.eyebrow);
     setVal("set-portal-assoc", portal.association);
     setVal("set-footer-motto", portal.footerMotto);
     setVal("set-portal-desc", portal.description);
 
+    renderFeesEditor();
     renderSignoffEditor();
   }
 
@@ -1169,6 +1198,11 @@
       ["set-nom-account-name", "nomination", "accountName"],
       ["set-nom-sms", "nomination", "smsPhone"],
       ["set-nom-whatsapp", "nomination", "whatsappPhone"],
+      ["set-accred-window", "accreditation", "windowLabel"],
+      ["set-accred-headline", "accreditation", "headline"],
+      ["set-accred-endpoint", "accreditation", "endpointUrl"],
+      ["set-accred-notice", "accreditation", "notice"],
+      ["set-accred-closed-msg", "accreditation", "closedMessage"],
       ["set-portal-title", "portal", "title"],
       ["set-portal-eyebrow", "portal", "eyebrow"],
       ["set-portal-assoc", "portal", "association"],
@@ -1186,6 +1220,79 @@
       });
     });
 
+    const accredOpenEl = document.getElementById("set-accred-open");
+    if (accredOpenEl) {
+      accredOpenEl.addEventListener("change", function () {
+        workingData.accreditation = workingData.accreditation || {};
+        workingData.accreditation.isOpen = accredOpenEl.checked;
+        markDirty();
+        showToast(
+          accredOpenEl.checked
+            ? "Voter Accreditation set to OPEN."
+            : "Voter Accreditation set to CLOSED."
+        );
+      });
+    }
+
+    const testSheetBtn = document.getElementById("btn-test-accred-sheet");
+    const accredLog = document.getElementById("accred-test-log");
+    if (testSheetBtn) {
+      testSheetBtn.addEventListener("click", async function () {
+        const url = (document.getElementById("set-accred-endpoint").value || "").trim();
+        if (!url) {
+          showToast("Paste your Google Apps Script Web App URL first.");
+          return;
+        }
+        if (accredLog) {
+          accredLog.hidden = false;
+          accredLog.textContent = "Testing Google Sheet Web App connection...";
+        }
+        try {
+          const res = await fetch(url, { method: "GET", redirect: "follow" });
+          const text = await res.text();
+          let json;
+          try {
+            json = JSON.parse(text);
+          } catch (err) {
+            throw new Error(
+              "Response was not JSON. Make sure you deployed as Web app with 'Who has access: Anyone' and pasted the /exec URL."
+            );
+          }
+          if (!json.ok) {
+            throw new Error(json.error || "Web App returned an error.");
+          }
+          if (accredLog) {
+            accredLog.textContent =
+              "CONNECTED! Sheet tab: " +
+              (json.sheetName || "Accredited Voters") +
+              " | Accredited voters so far: " +
+              String(json.totalAccredited || 0);
+          }
+          showToast("Google Sheet connected! (" + String(json.totalAccredited || 0) + " accredited)");
+        } catch (err) {
+          if (accredLog) {
+            accredLog.textContent = "Connection failed: " + err.message;
+          }
+          showToast("Could not connect to Google Sheet Web App.");
+        }
+      });
+    }
+
+    const copyGsBtn = document.getElementById("btn-copy-apps-script");
+    if (copyGsBtn) {
+      copyGsBtn.addEventListener("click", async function () {
+        try {
+          const res = await fetch("google-apps-script/accreditation-sheet.gs", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const code = await res.text();
+          await navigator.clipboard.writeText(code);
+          showToast("Google Apps Script copied! Paste it in Extensions -> Apps Script.");
+        } catch (err) {
+          showToast("Open google-apps-script/accreditation-sheet.gs in your repo to copy the script.");
+        }
+      });
+    }
+
     const stepsEl = document.getElementById("set-nom-steps");
     if (stepsEl) {
       stepsEl.addEventListener("input", function () {
@@ -1196,6 +1303,39 @@
           })
           .filter(Boolean);
         markDirty();
+      });
+    }
+
+    const addFeeBtn = document.getElementById("btn-add-fee");
+    const feesWrap = document.getElementById("admin-fees-list");
+    if (addFeeBtn) {
+      addFeeBtn.addEventListener("click", function () {
+        workingData.nomination = workingData.nomination || {};
+        if (!Array.isArray(workingData.nomination.fees)) {
+          workingData.nomination.fees = [];
+        }
+        workingData.nomination.fees.push({ office: "", category: "Executive Council", amount: "₦" });
+        markDirty();
+        renderFeesEditor();
+      });
+    }
+    if (feesWrap) {
+      feesWrap.addEventListener("input", function (e) {
+        const el = e.target.closest("[data-fee-field]");
+        if (!el) return;
+        const idx = Number(el.getAttribute("data-fee-idx"));
+        if (!workingData.nomination.fees || !workingData.nomination.fees[idx]) return;
+        workingData.nomination.fees[idx][el.getAttribute("data-fee-field")] = el.value;
+        markDirty();
+      });
+      feesWrap.addEventListener("click", function (e) {
+        const del = e.target.closest("[data-fee-del]");
+        if (!del) return;
+        const idx = Number(del.getAttribute("data-fee-del"));
+        if (!workingData.nomination.fees) return;
+        workingData.nomination.fees.splice(idx, 1);
+        markDirty();
+        renderFeesEditor();
       });
     }
 

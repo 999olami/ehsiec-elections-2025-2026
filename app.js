@@ -170,6 +170,32 @@
       smsLink.href = "sms:" + nom.smsPhone;
       smsLink.textContent = "Send SMS (" + nom.smsPhone + ")";
     }
+
+    const feesSection = document.getElementById("nomination-fees-section");
+    const feesGrid = document.getElementById("nomination-fees-grid");
+    if (feesSection && feesGrid) {
+      const fees = Array.isArray(nom.fees) ? nom.fees : [];
+      if (fees.length === 0) {
+        feesSection.hidden = true;
+      } else {
+        feesSection.hidden = false;
+        feesGrid.innerHTML = fees
+          .map(function (fee) {
+            return (
+              '<div class="fee-item">' +
+              '  <div class="fee-item-info">' +
+              '    <span class="fee-office">' + escapeHtml(fee.office || "Office") + "</span>" +
+              (fee.category
+                ? '    <span class="fee-category">' + escapeHtml(fee.category) + "</span>"
+                : "") +
+              "  </div>" +
+              '  <span class="fee-price">' + escapeHtml(fee.amount || "") + "</span>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+    }
   }
 
   function renderTimetable(data) {

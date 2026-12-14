@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voter Accreditation Portal | EHSA-UI 2025/2026 General Elections</title>
+    <meta
+      name="description"
+      content="Official EHSIEC Voter Accreditation Portal for the EHSA-UI 2025/2026 General Elections. Eligible 100L–500L and Postgraduate Environmental Health Sciences students register here."
+    />
+    <meta name="theme-color" content="#14532d" />
+    <link rel="icon" type="image/png" href="assets/ehsa-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="EHSIEC Portal Home">
+          <img
+            src="assets/ehsa-logo.png"
+            alt="EHSA-UI Official Emblem"
+            class="brand-logo"
+            width="44"
+            height="44"
+          />
+          <span class="brand-text">
+            <span class="brand-name">EHSIEC &middot; EHSA-UI</span>
+            <span class="brand-sub">2025/2026 General Elections</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="index.html#candidates" class="nav-link">Candidates</a>
+          <a href="screening.html" class="nav-link">Screening Scores</a>
+          <a href="accreditation.html" class="nav-link is-active" aria-current="page">Accreditation</a>
+          <a href="index.html#timetable" class="nav-link">Timetable</a>
+          <a href="index.html#guidelines" class="nav-link">Guidelines</a>
+          <a href="index.html#nomination-form" class="nav-link nav-link--cta">Obtain Form</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Portal Home</a></li>
+          <li><a href="accreditation.html" class="mobile-nav-link is-active">Voter Accreditation</a></li>
+          <li><a href="index.html#candidates" class="mobile-nav-link">Candidates &amp; Manifestos</a></li>
+          <li><a href="screening.html" class="mobile-nav-link">General Screening Scores</a></li>
+          <li><a href="index.html#timetable" class="mobile-nav-link">Timetable</a></li>
+          <li><a href="index.html#guidelines" class="mobile-nav-link">Guidelines</a></li>
+          <li><a href="admin.html" class="mobile-nav-link">EHSIEC Admin Console</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="subpage-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Elections Portal</a>
+            <span aria-hidden="true">/</span>
+            <span>Voter Accreditation</span>
+          </nav>
+
+          <div class="subpage-hero-row">
+            <div>
+              <p class="hero-eyebrow">Official EHSIEC Voter Verification</p>
+              <h1 class="subpage-title" id="accred-headline">2025/2026 Voters Accreditation Portal</h1>
+              <p class="subpage-desc" id="accred-notice">
+                All eligible undergraduate (100L&ndash;500L) and postgraduate students of the Department of Environmental Health Sciences, University of Ibadan must complete accreditation ahead of Election Day.
+              </p>
+            </div>
+            <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center;">
+              <span class="badge badge--ongoing" id="accred-status-badge">Accreditation Open</span>
+              <a href="index.html" class="btn btn-hero-outline btn-sm">&larr; Back to Portal</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" style="max-width: 820px;">
+          <!-- Accreditation Window Banner -->
+          <div class="notice-banner" id="accred-window-banner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <div>
+              <strong>Accreditation Window:</strong> <span id="accred-window-label">December 9 &ndash; 23, 2026</span>.
+              Each Matric Number can only be accredited once. Please double-check your details before submitting.
+            </div>
+          </div>
+
+          <!-- Closed State Card -->
+          <article class="card-panel" id="accred-closed-card" hidden>
+            <h2 class="card-panel-title">Voter Accreditation Currently Closed</h2>
+            <p id="accred-closed-message" style="color: var(--ink-700); margin: 0 0 1rem;">
+              Voters accreditation is currently closed. Please monitor official EHSIEC announcements or check the electoral timetable.
+            </p>
+            <a href="index.html#timetable" class="btn btn-primary btn-sm">View Electoral Timetable</a>
+          </article>
+
+          <!-- Setup Pending Notice (shown if Admin hasn't connected the Google Sheet Web App URL yet) -->
+          <article class="card-panel" id="accred-setup-card" hidden>
+            <h2 class="card-panel-title">Accreditation Sheet Not Connected Yet</h2>
+            <p style="color: var(--ink-700); margin: 0 0 0.85rem;">
+              The EHSIEC Electoral Commission has not yet linked the live Google Sheets accreditation collector. Please check back shortly or contact EHSIEC.
+            </p>
+            <p style="color: var(--ink-500); font-size: 0.88rem; margin: 0;">
+              <strong>EHSIEC Admin?</strong> Open <a href="admin.html" style="color: var(--green-700); font-weight: 600;">Admin Console &rarr; Tab 4 (Voters Accreditation Portal)</a> to paste your Google Apps Script Web App URL and publish live.
+            </p>
+          </article>
+
+          <!-- Accreditation Form Card -->
+          <article class="card-panel" id="accred-form-card">
+            <div class="card-panel-title">
+              <span>Voter Information Form</span>
+              <span class="meta-pill">100L &ndash; 500L &amp; Postgraduate</span>
+            </div>
+
+            <form id="accreditation-form" novalidate>
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="acc-fullname" class="field-label">Full Name (Surname First) *</label>
+                  <input
+                    type="text"
+                    id="acc-fullname"
+                    name="fullName"
+                    class="form-input"
+                    placeholder="e.g., ADEYEMI, Toluwanimi Grace"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="acc-matric" class="field-label">University of Ibadan Matric Number *</label>
+                  <input
+                    type="text"
+                    id="acc-matric"
+                    name="matricNumber"
+                    class="form-input"
+                    placeholder="e.g., 225418"
+                    inputmode="text"
+                    autocomplete="off"
+                    required
+                  />
+                  <p class="field-help">Used to prevent duplicate accreditation on Election Day.</p>
+                </div>
+
+                <div class="field-group">
+                  <label for="acc-email" class="field-label">Email Address *</label>
+                  <input
+                    type="email"
+                    id="acc-email"
+                    name="email"
+                    class="form-input"
+                    placeholder="e.g., student@gmail.com"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="acc-level" class="field-label">Class / Level *</label>
+                  <select id="acc-level" name="level" class="form-select" required>
+                    <option value="">Select your class / level...</option>
+                    <option value="100 Level">100 Level</option>
+                    <option value="200 Level">200 Level</option>
+                    <option value="300 Level">300 Level</option>
+                    <option value="400 Level">400 Level</option>
+                    <option value="500 Level">500 Level</option>
+                    <option value="Postgraduate (MPH / MSc / PhD)">Postgraduate (MPH / MSc / PhD)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="acc-phone" class="field-label">Phone Number (WhatsApp / SMS) *</label>
+                  <input
+                    type="tel"
+                    id="acc-phone"
+                    name="phone"
+                    class="form-input"
+                    placeholder="e.g., 08031234567"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-group" style="margin-top: 0.25rem;">
+                <label class="switch-control" style="align-items: flex-start; font-weight: 500; font-size: 0.9rem; color: var(--ink-700);">
+                  <input type="checkbox" id="acc-confirm" required style="margin-top: 0.22rem;" />
+                  <span>
+                    I confirm that I am a bona fide student of the <strong>Department of Environmental Health Sciences, University of Ibadan</strong>, and that all details submitted above are accurate.
+                  </span>
+                </label>
+              </div>
+
+              <div class="accred-alert accred-alert--error" id="accred-error-box" role="alert" hidden></div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1rem;">
+                <button type="submit" class="btn btn-emerald" id="accred-submit-btn">
+                  Submit Voter Accreditation
+                </button>
+                <span style="font-size: 0.83rem; color: var(--ink-500);">
+                  Your record is saved immediately to the official EHSIEC Voter Register.
+                </span>
+              </div>
+            </form>
+          </article>
+
+          <!-- Success Confirmation Slip -->
+          <article class="card-panel accred-slip" id="accred-success-card" hidden>
+            <div class="accred-slip-header">
+              <div>
+                <span class="badge badge--cleared" style="margin-bottom: 0.45rem;">Accreditation Recorded</span>
+                <h2 class="card-panel-title" style="margin: 0; border: 0; padding: 0;">Voter Accreditation Confirmation Slip</h2>
+              </div>
+              <div class="accred-ref-box">
+                <span class="accred-ref-label">Reference ID</span>
+                <strong class="accred-ref-value" id="slip-ref-id">EHSIEC-2026-0001</strong>
+              </div>
+            </div>
+
+            <p style="color: var(--ink-600); font-size: 0.92rem; margin: 0 0 1.15rem;">
+              Your voter details have been recorded on the official EHSIEC 2025/2026 Accreditation Register. Keep a screenshot or printed copy of your Reference ID for Election Day verification.
+            </p>
+
+            <dl class="accred-slip-details">
+              <div class="accred-slip-row">
+                <dt>Full Name</dt>
+                <dd id="slip-fullname">—</dd>
+              </div>
+              <div class="accred-slip-row">
+                <dt>Matric Number</dt>
+                <dd id="slip-matric">—</dd>
+              </div>
+              <div class="accred-slip-row">
+                <dt>Class / Level</dt>
+                <dd id="slip-level">—</dd>
+              </div>
+              <div class="accred-slip-row">
+                <dt>Email Address</dt>
+                <dd id="slip-email">—</dd>
+              </div>
+              <div class="accred-slip-row">
+                <dt>Phone Number</dt>
+                <dd id="slip-phone">—</dd>
+              </div>
+              <div class="accred-slip-row">
+                <dt>Submitted At</dt>
+                <dd id="slip-timestamp">—</dd>
+              </div>
+            </dl>
+
+            <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-copy-ref">Copy Reference ID</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-slip">Print / Save Slip</button>
+              <a href="index.html" class="btn btn-secondary btn-sm">Return to Elections Portal</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="commission-signoff">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="assets/ehsa-logo.png" alt="EHSA-UI Official Emblem" class="footer-logo" width="44" height="44" />
+            <div>
+              <h2 class="footer-heading">Environmental Health Students&rsquo; Independent Electoral Commission (EHSIEC)</h2>
+              <p class="footer-sub">Environmental Health Students&rsquo; Association, University of Ibadan (EHSA-UI) &middot; 2025/2026 General Elections</p>
+            </div>
+          </div>
+          <a href="#top" class="btn btn-hero-outline btn-sm no-print">Back to Top &uarr;</a>
+        </div>
+
+        <div class="signoff-grid" id="signoff-grid"></div>
+
+        <div class="footer-bottom">
+          <p class="footer-motto" id="footer-motto">Signed: EHSIEC | The EHSA-UI Constitution Remains Supreme.</p>
+          <p class="footer-links no-print">
+            <a href="index.html">Portal Home</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="screening.html">Screening Scores</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="admin.html">EHSIEC Admin</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="data/portal-data.js"></script>
+    <script src="data-store.js"></script>
+    <script src="accreditation.js"></script>
+  </body>
+</html>

@@ -458,9 +458,80 @@
                   <input type="text" id="set-nom-whatsapp" class="form-input" placeholder="2348033229158" />
                 </div>
               </div>
+              <div class="field-group">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem;">
+                  <span class="field-label" style="margin: 0;">Nomination Form Fees (&#8358; Naira)</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-add-fee">+ Add Fee Tier</button>
+                </div>
+                <div class="admin-list" id="admin-fees-list"></div>
+                <p class="field-help" style="margin: 0.45rem 0 0;">
+                  Displayed in the Obtain Nomination Form section (e.g., President — &#8358;4,000, Vice President &amp; General Secretary — &#8358;3,500).
+                </p>
+              </div>
               <div class="field-group" style="margin-bottom: 0;">
                 <label for="set-nom-steps" class="field-label">How to Obtain Form Steps (one step per line)</label>
                 <textarea id="set-nom-steps" class="form-textarea"></textarea>
+              </div>
+            </div>
+
+            <div class="card-panel">
+              <div class="card-panel-title">
+                <span>Voters Accreditation Portal (Google Sheet Sync)</span>
+                <a href="accreditation.html" target="_blank" class="btn btn-secondary btn-sm">Open Accreditation Page &rarr;</a>
+              </div>
+
+              <div class="toggle-card" style="margin-bottom: 1rem;">
+                <div>
+                  <strong style="display: block; color: var(--green-900); font-size: 0.96rem;">Voter Accreditation Portal Open</strong>
+                  <span style="font-size: 0.85rem; color: var(--ink-600);">Turn OFF after the accreditation deadline to lock the registration form.</span>
+                </div>
+                <label class="switch-control">
+                  <input type="checkbox" id="set-accred-open" />
+                  <span>Open</span>
+                </label>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="set-accred-window" class="field-label">Accreditation Window Label</label>
+                  <input type="text" id="set-accred-window" class="form-input" placeholder="e.g., December 9 – 23, 2026" />
+                </div>
+                <div class="field-group">
+                  <label for="set-accred-headline" class="field-label">Accreditation Page Headline</label>
+                  <input type="text" id="set-accred-headline" class="form-input" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="set-accred-endpoint" class="field-label">Google Apps Script Web App URL (ends with <code>/exec</code>)</label>
+                <input
+                  type="url"
+                  id="set-accred-endpoint"
+                  class="form-input"
+                  placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                />
+                <p class="field-help">
+                  Submissions from <code>accreditation.html</code> go straight into your Google Sheet with automatic duplicate Matric Number blocking.
+                </p>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-test-accred-sheet">
+                  Test Google Sheet Connection
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-apps-script">
+                  Copy Google Apps Script Code
+                </button>
+              </div>
+              <div class="publish-log" id="accred-test-log" hidden style="margin-bottom: 1rem;"></div>
+
+              <div class="field-group">
+                <label for="set-accred-notice" class="field-label">Voter Notice / Instructions</label>
+                <textarea id="set-accred-notice" class="form-textarea" style="min-height: 68px;"></textarea>
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="set-accred-closed-msg" class="field-label">Message Shown When Accreditation Is Closed</label>
+                <textarea id="set-accred-closed-msg" class="form-textarea" style="min-height: 60px;"></textarea>
               </div>
             </div>
 

@@ -884,6 +884,89 @@ h4 {
   padding-top: 0.25rem;
 }
 
+.nomination-fees-band {
+  padding: 1.25rem 1.35rem 1.45rem;
+  background: var(--canvas);
+  border-top: 1px solid var(--border);
+}
+
+.nomination-fees-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.nomination-fees-note {
+  font-size: 0.82rem;
+  color: var(--ink-500);
+}
+
+.fee-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+.fee-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green-600);
+  border-radius: var(--radius-md);
+}
+
+.fee-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.fee-office {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  line-height: 1.3;
+}
+
+.fee-category {
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+.fee-price {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--green-900);
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .fee-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 820px) {
+  .nomination-fees-band {
+    padding: 1.35rem 1.75rem 1.65rem;
+  }
+}
+
 /* ==========================================================================
    Notice Banner (Shared)
    ========================================================================== */
@@ -2542,6 +2625,7 @@ mark.search-hit {
 .admin-grid-2 {
   display: grid;
   gap: 1rem;
+  align-items: start;
 }
 
 @media (min-width: 720px) {
@@ -2671,6 +2755,99 @@ mark.search-hit {
   white-space: pre-wrap;
   max-height: 220px;
   overflow-y: auto;
+}
+
+/* Voter Accreditation Portal */
+.accred-alert {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 0.75rem;
+}
+
+.accred-alert--error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.accred-slip {
+  border-top: 4px solid var(--green-600);
+}
+
+.accred-slip-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.accred-ref-box {
+  background: var(--green-50);
+  border: 1px solid var(--green-100);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.9rem;
+  text-align: right;
+}
+
+.accred-ref-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-500);
+}
+
+.accred-ref-value {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--green-900);
+}
+
+.accred-slip-details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.accred-slip-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.accred-slip-row dt {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-500);
+}
+
+.accred-slip-row dd {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  word-break: break-word;
+}
+
+@media (min-width: 640px) {
+  .accred-slip-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Print Styles for Official Screening Score Sheets */
