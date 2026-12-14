@@ -18,7 +18,7 @@
   },
   "nomination": {
     "headline": "Nomination Forms Are On Sale",
-    "windowLabel": "December 9 – 23, 2026",
+    "windowLabel": "December 1 – 23, 2026",
     "startDate": "2026-04-09",
     "endDate": "2026-12-23",
     "bank": "PalmPay",
@@ -51,8 +51,7 @@
     "steps": [
       "Transfer the nomination fee to the official PalmPay account above (8033229158 — Karen Emike Bossey).",
       "Send your proof of payment via WhatsApp or SMS to 08033229158 along with your full name, level, and intended office.",
-      "Ensure all departmental dues are settled with official Financial Secretary receipts ahead of Screening on December 28, 2026.",
-      "Form Fees: President - ₦4,000 | Vice President & General Secretary — ₦3,500 | Other Executive Offices — ₦3,000 | Legislative Council (EHSA-RC) — ₦2,000."
+      "Ensure all departmental dues are settled with official Financial Secretary receipts ahead of Screening on December 28, 2026."
     ]
   },
   "accreditation": {
@@ -76,7 +75,7 @@
     {
       "id": "campaign-ban",
       "title": "Lifting of Campaign Ban",
-      "dateLabel": "December 9, 2026",
+      "dateLabel": "December 1, 2026",
       "startDate": "2026-12-08",
       "endDate": "2026-12-08",
       "isTba": true,
@@ -86,7 +85,7 @@
     {
       "id": "form-sales",
       "title": "Sales of Nomination Forms",
-      "dateLabel": "December 9 – 23, 2026",
+      "dateLabel": "December 1 – 23, 2026",
       "startDate": "2026-12-09",
       "endDate": "2026-12-23",
       "isTba": true,
