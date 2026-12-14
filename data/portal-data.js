@@ -80,7 +80,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "startDate": "2026-12-09",
       "endDate": "2026-12-29",
       "isTba": false,
-      "highlight": false,
+      "highlight": true,
       "description": "Official commencement of lawful and decorous electoral campaigning in accordance with EHSA-UI constitutional rules."
     },
     {
