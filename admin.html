@@ -536,6 +536,67 @@
             </div>
 
             <div class="card-panel">
+              <div class="card-panel-title">
+                <span>Official Online Nomination Form (Google Sheet Sync)</span>
+                <a href="nomination.html" target="_blank" class="btn btn-secondary btn-sm">Open Nomination Form &rarr;</a>
+              </div>
+
+              <div class="toggle-card" style="margin-bottom: 1rem;">
+                <div>
+                  <strong style="display: block; color: var(--green-900); font-size: 0.96rem;">Online Nomination Form Open</strong>
+                  <span style="font-size: 0.85rem; color: var(--ink-600);">Turn OFF after nomination closes to lock form submissions.</span>
+                </div>
+                <label class="switch-control">
+                  <input type="checkbox" id="set-nf-open" />
+                  <span>Open</span>
+                </label>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="set-nf-window" class="field-label">Nomination Form Window Label</label>
+                  <input type="text" id="set-nf-window" class="form-input" placeholder="e.g., December 10 – 27, 2026" />
+                </div>
+                <div class="field-group">
+                  <label for="set-nf-headline" class="field-label">Nomination Page Headline</label>
+                  <input type="text" id="set-nf-headline" class="form-input" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="set-nf-endpoint" class="field-label">Nomination Google Apps Script Web App URL (ends with <code>/exec</code>)</label>
+                <input
+                  type="url"
+                  id="set-nf-endpoint"
+                  class="form-input"
+                  placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                />
+                <p class="field-help">
+                  Submissions from <code>nomination.html</code> go straight into the <code>Nomination Forms</code> tab of your Google Sheet with automatic <code>EHSIEC/2026/XXXX</code> serial numbers.
+                </p>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-test-nf-sheet">
+                  Test Nomination Sheet Connection
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-nf-script">
+                  Copy Nomination Apps Script Code
+                </button>
+              </div>
+              <div class="publish-log" id="nf-test-log" hidden style="margin-bottom: 1rem;"></div>
+
+              <div class="field-group">
+                <label for="set-nf-notice" class="field-label">Aspirants Instructions / Notice</label>
+                <textarea id="set-nf-notice" class="form-textarea" style="min-height: 68px;"></textarea>
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="set-nf-closed-msg" class="field-label">Message Shown When Nomination Form Is Closed</label>
+                <textarea id="set-nf-closed-msg" class="form-textarea" style="min-height: 60px;"></textarea>
+              </div>
+            </div>
+
+            <div class="card-panel">
               <h2 class="card-panel-title">Portal Text &amp; Commission Sign-Off</h2>
               <div class="admin-grid-2">
                 <div class="field-group">

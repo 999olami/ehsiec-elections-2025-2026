@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Official Nomination Form | EHSA-UI 2025/2026 General Elections</title>
+    <meta
+      name="description"
+      content="Official EHSIEC Online Nomination Form for the EHSA-UI 2025/2026 General Elections. Submit candidate details, sponsors, and print your official form for Screening."
+    />
+    <meta name="theme-color" content="#14532d" />
+    <link rel="icon" type="image/png" href="assets/ehsa-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link" aria-label="EHSIEC Portal Home">
+          <img
+            src="assets/ehsa-logo.png"
+            alt="EHSA-UI Official Emblem"
+            class="brand-logo"
+            width="44"
+            height="44"
+          />
+          <span class="brand-text">
+            <span class="brand-name">EHSIEC &middot; EHSA-UI</span>
+            <span class="brand-sub">2025/2026 General Elections</span>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="index.html#candidates" class="nav-link">Candidates</a>
+          <a href="screening.html" class="nav-link">Screening Scores</a>
+          <a href="accreditation.html" class="nav-link">Accreditation</a>
+          <a href="index.html#timetable" class="nav-link">Timetable</a>
+          <a href="index.html#guidelines" class="nav-link">Guidelines</a>
+          <a href="nomination.html" class="nav-link nav-link--cta is-active" aria-current="page">Nomination Form</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="index.html" class="mobile-nav-link">Portal Home</a></li>
+          <li><a href="nomination.html" class="mobile-nav-link is-active">Official Nomination Form</a></li>
+          <li><a href="accreditation.html" class="mobile-nav-link">Voter Accreditation</a></li>
+          <li><a href="index.html#candidates" class="mobile-nav-link">Candidates &amp; Manifestos</a></li>
+          <li><a href="screening.html" class="mobile-nav-link">General Screening Scores</a></li>
+          <li><a href="index.html#timetable" class="mobile-nav-link">Timetable</a></li>
+          <li><a href="index.html#guidelines" class="mobile-nav-link">Guidelines</a></li>
+          <li><a href="admin.html" class="mobile-nav-link">EHSIEC Admin Console</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="subpage-hero no-print">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Elections Portal</a>
+            <span aria-hidden="true">/</span>
+            <span>Official Nomination Form</span>
+          </nav>
+
+          <div class="subpage-hero-row">
+            <div>
+              <p class="hero-eyebrow">EHSA-UI &middot; Department of Environmental Health Sciences, UI</p>
+              <h1 class="subpage-title" id="nom-page-headline">Official EHSIEC Nomination Form</h1>
+              <p class="subpage-desc" id="nom-page-notice">
+                Complete all required sections carefully. Upon submission, an official Form Serial Number (EHSIEC/2026/XXXX) and printable Official Nomination Form (including Section F for Screening Verification) will be generated immediately.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center;">
+              <span class="badge badge--ongoing" id="nom-form-status-badge">Form Open</span>
+              <a href="index.html#nomination-form" class="btn btn-hero-outline btn-sm">Payment &amp; Fees Info</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" style="max-width: 880px;">
+          <!-- Window Banner -->
+          <div class="notice-banner no-print" id="nom-window-banner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px;">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <div>
+              <strong>2025/2026 Academic Session &middot; Window:</strong>
+              <span id="nom-window-label">December 10 &ndash; 27, 2026</span>.
+              Pay your applicable nomination fee to <strong><span id="nom-pay-bank">PalmPay</span> <span id="nom-pay-acct">8033229158</span> (<span id="nom-pay-name">Karen Emike Bossey</span>)</strong> and bring your printed Nomination Slip &amp; credentials to Screening.
+            </div>
+          </div>
+
+          <!-- Closed State -->
+          <article class="card-panel no-print" id="nom-closed-card" hidden>
+            <h2 class="card-panel-title">Nomination Form Submissions Closed</h2>
+            <p id="nom-closed-message" style="color: var(--ink-700); margin: 0 0 1rem;">
+              Online submission of nomination forms is currently closed. Please contact the Electoral Commission (EHSIEC) for inquiries.
+            </p>
+            <a href="index.html#timetable" class="btn btn-primary btn-sm">View Electoral Timetable</a>
+          </article>
+
+          <!-- Setup Pending Notice -->
+          <article class="card-panel no-print" id="nom-setup-card" hidden>
+            <h2 class="card-panel-title">Nomination Sheet Collector Not Connected Yet</h2>
+            <p style="color: var(--ink-700); margin: 0 0 0.85rem;">
+              The EHSIEC Electoral Commission has not yet linked the live Google Sheets nomination collector. Please check back shortly or contact EHSIEC.
+            </p>
+            <p style="color: var(--ink-500); font-size: 0.88rem; margin: 0;">
+              <strong>EHSIEC Admin?</strong> Open <a href="admin.html" style="color: var(--green-700); font-weight: 600;">Admin Console &rarr; Tab 4 (Official Online Nomination Form)</a> to paste your Google Apps Script Web App URL and publish live.
+            </p>
+          </article>
+
+          <!-- Interactive Official Nomination Form -->
+          <form id="official-nomination-form" class="no-print" novalidate>
+            <!-- SECTION A -->
+            <article class="card-panel">
+              <div class="card-panel-title">
+                <span>Section A: Candidate&rsquo;s Personal &amp; Academic Details</span>
+                <span class="meta-pill">Required</span>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="nf-fullname" class="field-label">1. Full Name (Surname First) *</label>
+                  <input
+                    type="text"
+                    id="nf-fullname"
+                    class="form-input"
+                    placeholder="e.g., ADEYEMI, Toluwanimi Grace"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="nf-matric" class="field-label">2. Matriculation Number *</label>
+                  <input
+                    type="text"
+                    id="nf-matric"
+                    class="form-input"
+                    placeholder="e.g., 225418"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="nf-level" class="field-label">3. Current Level *</label>
+                  <select id="nf-level" class="form-select" required>
+                    <option value="">Select current level...</option>
+                    <option value="100 Level">100 Level</option>
+                    <option value="200 Level">200 Level</option>
+                    <option value="300 Level">300 Level</option>
+                    <option value="400 Level">400 Level</option>
+                    <option value="500 Level">500 Level</option>
+                    <option value="Postgraduate (MPH / MSc / PhD)">Postgraduate (MPH / MSc / PhD)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="nf-phone" class="field-label">4. Phone Number (WhatsApp / SMS) *</label>
+                  <input
+                    type="tel"
+                    id="nf-phone"
+                    class="form-input"
+                    placeholder="e.g., 08031234567"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="nf-email" class="field-label">5. Institutional / Active Email *</label>
+                  <input
+                    type="email"
+                    id="nf-email"
+                    class="form-input"
+                    placeholder="e.g., student@stu.ui.edu.ng"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="nf-residence" class="field-label">6. Residential Address / Hall of Residence *</label>
+                  <input
+                    type="text"
+                    id="nf-residence"
+                    class="form-input"
+                    placeholder="e.g., Alexander Brown Hall (ABH), UCH"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="field-group" style="margin-bottom: 0; margin-top: 0.35rem;">
+                <label for="nf-passport" class="field-label">Recent Passport Photograph (Optional &mdash; prints on your Nomination Slip)</label>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem;">
+                  <input type="file" id="nf-passport" class="form-input" accept="image/*" style="max-width: 340px;" />
+                  <span id="nf-passport-status" style="font-size: 0.83rem; color: var(--ink-500);">No photo selected (you may also affix a physical passport on the printed form).</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- SECTION B -->
+            <article class="card-panel">
+              <div class="card-panel-title">
+                <span>Section B: Election &amp; Office Sought</span>
+                <span class="badge badge--cleared" id="nf-fee-pill">Select office to see fee</span>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">1. Category of Office Sought *</span>
+                <div class="nom-category-options">
+                  <label class="nom-radio-card">
+                    <input type="radio" name="nf-category" value="Executive Council Office" checked />
+                    <span>
+                      <strong>Executive Council Office</strong>
+                      <small>₦3,000 – ₦4,000 &middot; Subject to EHSIEC + Press Screening</small>
+                    </span>
+                  </label>
+                  <label class="nom-radio-card">
+                    <input type="radio" name="nf-category" value="Legislative Council Seat (EHSA-RC)" />
+                    <span>
+                      <strong>Legislative Council Seat (EHSA-RC)</strong>
+                      <small>₦2,000 &middot; Class / Constituency Representative</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group" id="nf-exec-wrap">
+                <label for="nf-exec-office" class="field-label">2. Specific Executive Office (Select One) *</label>
+                <select id="nf-exec-office" class="form-select">
+                  <option value="">Select Executive Office...</option>
+                  <option value="President">President (₦4,000)</option>
+                  <option value="Vice President">Vice President (₦3,500)</option>
+                  <option value="General Secretary">General Secretary (₦3,500)</option>
+                  <option value="Asst. General Secretary">Asst. General Secretary (₦3,000)</option>
+                  <option value="Financial Secretary">Financial Secretary (₦3,000)</option>
+                  <option value="Treasurer">Treasurer (₦3,000)</option>
+                  <option value="Public Relations Officer">Public Relations Officer (₦3,000)</option>
+                  <option value="Director of Welfare">Director of Welfare (₦3,000)</option>
+                  <option value="Director of Socials">Director of Socials (₦3,000)</option>
+                  <option value="Director of Sports">Director of Sports (₦3,000)</option>
+                </select>
+              </div>
+
+              <div class="field-group" id="nf-leg-wrap" hidden>
+                <label for="nf-leg-constituency" class="field-label">2. Legislative Seat &mdash; Class Representative Constituency *</label>
+                <select id="nf-leg-constituency" class="form-select">
+                  <option value="">Select Constituency...</option>
+                  <option value="Class Representative — 100 Level Constituency">100 Level Constituency (₦2,000)</option>
+                  <option value="Class Representative — 200 Level Constituency">200 Level Constituency (₦2,000)</option>
+                  <option value="Class Representative — 300 Level Constituency">300 Level Constituency (₦2,000)</option>
+                  <option value="Class Representative — 400 Level Constituency">400 Level Constituency (₦2,000)</option>
+                  <option value="Class Representative — 500 Level Constituency">500 Level Constituency (₦2,000)</option>
+                  <option value="Class Representative — Postgraduate Constituency">Postgraduate Constituency (₦2,000)</option>
+                </select>
+              </div>
+            </article>
+
+            <!-- SECTION C -->
+            <article class="card-panel">
+              <div class="card-panel-title">
+                <span>Section C: Academic Standing &amp; Mandatory Documents</span>
+                <span class="meta-pill">Verify Before Screening</span>
+              </div>
+
+              <div class="admin-grid-2">
+                <div class="field-group">
+                  <label for="nf-cgpa" class="field-label">1. Academic CGPA of Last Session *</label>
+                  <input
+                    type="number"
+                    id="nf-cgpa"
+                    class="form-input"
+                    min="0"
+                    max="5"
+                    step="0.01"
+                    placeholder="e.g., 3.45"
+                    required
+                  />
+                </div>
+
+                <div class="field-group">
+                  <label for="nf-scale" class="field-label">CGPA Scale *</label>
+                  <select id="nf-scale" class="form-select" required>
+                    <option value="4.0" selected>4.0 Scale (University of Ibadan Standard)</option>
+                    <option value="5.0">5.0 Scale</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="nf-pay-ref" class="field-label">Nomination Fee Payment Reference / Sender Name (Optional)</label>
+                <input
+                  type="text"
+                  id="nf-pay-ref"
+                  class="form-input"
+                  placeholder="e.g., PalmPay Transfer from Adeyemi T. — Ref 98214..."
+                />
+                <p class="field-help">Helps the EHSIEC Treasurer verify your nomination fee payment quickly.</p>
+              </div>
+
+              <div class="rule-callout rule-callout--gold" style="margin-bottom: 0.9rem;">
+                <strong>Mandatory Physical Documents to Bring to Screening:</strong>
+                <ul style="margin: 0.45rem 0 0 1.2rem; padding: 0; display: grid; gap: 0.25rem;">
+                  <li>Official EHSA Basic Dues Payment Receipt</li>
+                  <li>Official Academic Transcript / Statement of Result showing CGPA of Last Session</li>
+                  <li>One (1) recent passport photograph</li>
+                  <li>Photocopy of University Student Identity Card / Admission Letter</li>
+                </ul>
+              </div>
+
+              <label class="switch-control" style="align-items: flex-start; font-weight: 500; font-size: 0.9rem; color: var(--ink-700);">
+                <input type="checkbox" id="nf-docs-confirm" required style="margin-top: 0.22rem;" />
+                <span>I confirm that I have (or will present at Screening) all four mandatory documents listed above.</span>
+              </label>
+            </article>
+
+            <!-- SECTION D -->
+            <article class="card-panel">
+              <div class="card-panel-title">
+                <span>Section D: Sponsors / Nominators Endorsement</span>
+                <span class="meta-pill">2 Dues-Paying Members</span>
+              </div>
+              <p style="margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-600);">
+                Aspirants must be nominated and seconded by <strong>two (2) bona fide Members of EHSA-UI</strong> who have paid their current session basic dues.
+              </p>
+
+              <div class="admin-grid-2">
+                <div class="nom-sponsor-box">
+                  <h3 class="panel-heading" style="color: var(--green-900);">Proposer (Nominator) *</h3>
+                  <div class="field-group">
+                    <label for="nf-prop-name" class="field-label">Full Name *</label>
+                    <input type="text" id="nf-prop-name" class="form-input" placeholder="Proposer's full name" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="nf-prop-matric" class="field-label">Matric No. *</label>
+                    <input type="text" id="nf-prop-matric" class="form-input" placeholder="e.g., 225410" required />
+                  </div>
+                  <div class="field-group" style="margin-bottom: 0;">
+                    <label for="nf-prop-level" class="field-label">Level *</label>
+                    <select id="nf-prop-level" class="form-select" required>
+                      <option value="">Select level...</option>
+                      <option value="100 Level">100 Level</option>
+                      <option value="200 Level">200 Level</option>
+                      <option value="300 Level">300 Level</option>
+                      <option value="400 Level">400 Level</option>
+                      <option value="500 Level">500 Level</option>
+                      <option value="Postgraduate">Postgraduate</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="nom-sponsor-box">
+                  <h3 class="panel-heading" style="color: var(--green-900);">Seconder *</h3>
+                  <div class="field-group">
+                    <label for="nf-sec-name" class="field-label">Full Name *</label>
+                    <input type="text" id="nf-sec-name" class="form-input" placeholder="Seconder's full name" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="nf-sec-matric" class="field-label">Matric No. *</label>
+                    <input type="text" id="nf-sec-matric" class="form-input" placeholder="e.g., 225419" required />
+                  </div>
+                  <div class="field-group" style="margin-bottom: 0;">
+                    <label for="nf-sec-level" class="field-label">Level *</label>
+                    <select id="nf-sec-level" class="form-select" required>
+                      <option value="">Select level...</option>
+                      <option value="100 Level">100 Level</option>
+                      <option value="200 Level">200 Level</option>
+                      <option value="300 Level">300 Level</option>
+                      <option value="400 Level">400 Level</option>
+                      <option value="500 Level">500 Level</option>
+                      <option value="Postgraduate">Postgraduate</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- SECTION E -->
+            <article class="card-panel">
+              <div class="card-panel-title">
+                <span>Section E: Candidate&rsquo;s Solemn Declaration &amp; Integrity Oath</span>
+              </div>
+
+              <div class="nom-oath-box">
+                <p>
+                  I, <strong id="nf-oath-name-preview">____________________________</strong>, hereby declare that all the information provided in this nomination form and attached documents is true, authentic, and complete to the best of my knowledge. I confirm that I am a duly registered student of the Department of Environmental Health Sciences, UI, and have fulfilled all mandatory financial obligations to the association.
+                </p>
+                <p style="margin-bottom: 0;">
+                  I solemnly swear to abide strictly by the provisions of the EHSA-UI Constitution, the EHSIEC Election Guidelines, and the regulations of the University of Ibadan. I openly denounce membership in any secret cult or antisocial organization. I understand that any false declaration, forged document, or violation of electoral rules will lead to immediate disqualification and formal disciplinary action.
+                </p>
+              </div>
+
+              <label class="switch-control" style="align-items: flex-start; font-weight: 600; font-size: 0.92rem; color: var(--green-900); margin-top: 0.95rem;">
+                <input type="checkbox" id="nf-oath-confirm" required style="margin-top: 0.22rem;" />
+                <span>I solemnly affirm and digitally sign this Declaration &amp; Integrity Oath.</span>
+              </label>
+
+              <div class="accred-alert accred-alert--error" id="nom-error-box" role="alert" hidden></div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.2rem;">
+                <button type="submit" class="btn btn-emerald" id="nom-submit-btn">
+                  Submit Official Nomination Form
+                </button>
+                <span style="font-size: 0.83rem; color: var(--ink-500);">
+                  Generates your official Form Serial Number &amp; Printable Screening Slip immediately.
+                </span>
+              </div>
+            </article>
+          </form>
+
+          <!-- PRINTABLE OFFICIAL NOMINATION FORM SLIP (Shown After Submission) -->
+          <article class="card-panel nom-official-slip" id="nom-success-slip" hidden>
+            <div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border);">
+              <div>
+                <span class="badge badge--cleared">Nomination Recorded Successfully</span>
+                <p style="margin: 0.35rem 0 0; font-size: 0.88rem; color: var(--ink-600);">
+                  Print or Save as PDF and bring this official form (with Section F) + your supporting credentials to Screening.
+                </p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-nom-print">Print / Save PDF</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-nom-copy-serial">Copy Serial No.</button>
+              </div>
+            </div>
+
+            <!-- Official Form Header -->
+            <div class="nom-slip-masthead">
+              <img src="assets/ehsa-logo.png" alt="EHSA-UI Emblem" width="66" height="66" style="object-fit: contain; flex-shrink: 0;" />
+              <div class="nom-slip-masthead-text">
+                <strong>ENVIRONMENTAL HEALTH STUDENTS&rsquo; ASSOCIATION (EHSA-UI)</strong>
+                <span>Department of Environmental Health Sciences, Faculty of Public Health, College of Medicine, University of Ibadan</span>
+                <strong style="color: var(--green-900); margin-top: 0.25rem;">ENVIRONMENTAL HEALTH STUDENTS&rsquo; INDEPENDENT ELECTORAL COMMISSION (EHSIEC)</strong>
+                <span style="font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">OFFICIAL NOMINATION FORM FOR EHSA-UI ELECTIONS (2025/2026 SESSION)</span>
+              </div>
+              <div class="nom-passport-frame" id="slip-passport-frame">
+                <span>Affix Recent<br />Passport<br />Photograph</span>
+              </div>
+            </div>
+
+            <div class="nom-serial-strip">
+              <div><strong>Form Serial No:</strong> <span id="ns-serial" style="font-family: var(--font-mono); font-weight: 800; color: var(--green-900);">EHSIEC/2026/0001</span></div>
+              <div><strong>Date Issued:</strong> <span id="ns-date">—</span></div>
+              <div><strong>Session:</strong> 2025/2026 Academic Session</div>
+            </div>
+
+            <h3 class="nom-slip-section-title">SECTION A: CANDIDATE&rsquo;S PERSONAL &amp; ACADEMIC DETAILS</h3>
+            <dl class="accred-slip-details">
+              <div class="accred-slip-row"><dt>Full Name (Surname First)</dt><dd id="ns-fullname">—</dd></div>
+              <div class="accred-slip-row"><dt>Matriculation Number</dt><dd id="ns-matric">—</dd></div>
+              <div class="accred-slip-row"><dt>Current Level</dt><dd id="ns-level">—</dd></div>
+              <div class="accred-slip-row"><dt>Phone Number</dt><dd id="ns-phone">—</dd></div>
+              <div class="accred-slip-row"><dt>Institutional Email</dt><dd id="ns-email">—</dd></div>
+              <div class="accred-slip-row"><dt>Residential Address / Hall</dt><dd id="ns-residence">—</dd></div>
+            </dl>
+
+            <h3 class="nom-slip-section-title">SECTION B &amp; C: OFFICE SOUGHT &amp; ACADEMIC STANDING</h3>
+            <dl class="accred-slip-details">
+              <div class="accred-slip-row"><dt>Office Category</dt><dd id="ns-category">—</dd></div>
+              <div class="accred-slip-row"><dt>Portfolio / Constituency Sought</dt><dd id="ns-portfolio">—</dd></div>
+              <div class="accred-slip-row"><dt>Applicable Nomination Fee</dt><dd id="ns-fee">—</dd></div>
+              <div class="accred-slip-row"><dt>Last Session CGPA</dt><dd id="ns-cgpa">—</dd></div>
+              <div class="accred-slip-row"><dt>Payment Reference / Sender</dt><dd id="ns-payref">—</dd></div>
+              <div class="accred-slip-row"><dt>Mandatory Documents Confirmed</dt><dd>Dues Receipt, Transcript, Passport, UI ID/Admission Letter</dd></div>
+            </dl>
+
+            <h3 class="nom-slip-section-title">SECTION D: SPONSORS / NOMINATORS ENDORSEMENT</h3>
+            <div class="table-scroll" style="margin-bottom: 1rem;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Role</th>
+                    <th>Full Name</th>
+                    <th>Matric No.</th>
+                    <th>Level</th>
+                    <th>Signature</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Proposer (Nominator)</strong></td>
+                    <td id="ns-prop-name">—</td>
+                    <td id="ns-prop-matric">—</td>
+                    <td id="ns-prop-level">—</td>
+                    <td>_________________</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Seconder</strong></td>
+                    <td id="ns-sec-name">—</td>
+                    <td id="ns-sec-matric">—</td>
+                    <td id="ns-sec-level">—</td>
+                    <td>_________________</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="nom-slip-section-title">SECTION E: CANDIDATE&rsquo;S SOLEMN DECLARATION &amp; INTEGRITY OATH</h3>
+            <p style="font-size: 0.86rem; color: var(--ink-700); margin: 0 0 0.75rem; line-height: 1.55;">
+              I, <strong id="ns-oath-name">—</strong>, declare that all information provided in this nomination form and attached documents is true, authentic, and complete. I confirm that I am a duly registered student of the Department of Environmental Health Sciences, UI, have fulfilled all mandatory financial obligations, denounce membership in any secret cult or antisocial organization, and swear to abide strictly by the EHSA-UI Constitution, EHSIEC Guidelines, and UI regulations.
+            </p>
+            <div class="nom-sig-row">
+              <span><strong>Candidate&rsquo;s Signature:</strong> ___________________________</span>
+              <span><strong>Date:</strong> <span id="ns-sig-date">_____ / _____ / 2026</span></span>
+            </div>
+
+            <h3 class="nom-slip-section-title">SECTION F: VERIFICATION (OFFICIAL EHSIEC USE ONLY)</h3>
+            <div class="table-scroll" style="margin-bottom: 0.85rem;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Credential / Requirement Checklist</th>
+                    <th>Status</th>
+                    <th>Remarks / Officer Initials</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>EHSA Basic Dues Receipt Verified</td><td>&#9744; Verified &nbsp; &#9744; Pending</td><td></td></tr>
+                  <tr><td>Last Session Academic CGPA Transcript Verified</td><td>&#9744; Verified &nbsp; &#9744; Pending</td><td></td></tr>
+                  <tr><td>Level Eligibility Verified (Declaration vs. Service)</td><td>&#9744; Verified &nbsp; &#9744; Pending</td><td></td></tr>
+                  <tr><td>Nominator &amp; Seconder Status Verified</td><td>&#9744; Verified &nbsp; &#9744; Pending</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size: 0.86rem; margin: 0 0 0.75rem;">
+              <strong>Verification Verdict:</strong> &nbsp; &#9744; CLEARED FOR SCREENING &nbsp;&nbsp;&nbsp; &#9744; DISQUALIFIED / INCOMPLETE
+            </p>
+            <p style="font-size: 0.84rem; margin: 0 0 1rem; color: var(--ink-600);">
+              <strong>Remarks:</strong> ____________________________________________________________________________________
+            </p>
+            <div class="nom-sig-row">
+              <span><strong>Verification Officer Signature &amp; Date:</strong> _______________________</span>
+              <span><strong>EHSIEC Chairman Signature &amp; Date:</strong> _______________________</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print" id="commission-signoff">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="assets/ehsa-logo.png" alt="EHSA-UI Official Emblem" class="footer-logo" width="44" height="44" />
+            <div>
+              <h2 class="footer-heading">Environmental Health Students&rsquo; Independent Electoral Commission (EHSIEC)</h2>
+              <p class="footer-sub">Environmental Health Students&rsquo; Association, University of Ibadan (EHSA-UI) &middot; 2025/2026 General Elections</p>
+            </div>
+          </div>
+          <a href="#top" class="btn btn-hero-outline btn-sm">Back to Top &uarr;</a>
+        </div>
+
+        <div class="signoff-grid" id="signoff-grid"></div>
+
+        <div class="footer-bottom">
+          <p class="footer-motto" id="footer-motto">Signed: EHSIEC | The EHSA-UI Constitution Remains Supreme.</p>
+          <p class="footer-links">
+            <a href="index.html">Portal Home</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="accreditation.html">Voter Accreditation</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="screening.html">Screening Scores</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="admin.html">EHSIEC Admin</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast no-print" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="data/portal-data.js"></script>
+    <script src="data-store.js"></script>
+    <script src="nomination.js"></script>
+  </body>
+</html>

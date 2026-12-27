@@ -1153,6 +1153,7 @@
     const nom = workingData.nomination || {};
     const portal = workingData.portal || {};
     const accred = workingData.accreditation || {};
+    const nf = workingData.nominationForm || {};
     const setVal = function (id, val) {
       const el = document.getElementById(id);
       if (el) el.value = val || "";
@@ -1176,6 +1177,14 @@
     setVal("set-accred-endpoint", accred.endpointUrl);
     setVal("set-accred-notice", accred.notice);
     setVal("set-accred-closed-msg", accred.closedMessage);
+
+    const nfOpenEl = document.getElementById("set-nf-open");
+    if (nfOpenEl) nfOpenEl.checked = nf.isOpen !== false;
+    setVal("set-nf-window", nf.windowLabel);
+    setVal("set-nf-headline", nf.headline);
+    setVal("set-nf-endpoint", nf.endpointUrl);
+    setVal("set-nf-notice", nf.notice);
+    setVal("set-nf-closed-msg", nf.closedMessage);
 
     setVal("set-portal-title", portal.title);
     setVal("set-portal-eyebrow", portal.eyebrow);
@@ -1203,6 +1212,11 @@
       ["set-accred-endpoint", "accreditation", "endpointUrl"],
       ["set-accred-notice", "accreditation", "notice"],
       ["set-accred-closed-msg", "accreditation", "closedMessage"],
+      ["set-nf-window", "nominationForm", "windowLabel"],
+      ["set-nf-headline", "nominationForm", "headline"],
+      ["set-nf-endpoint", "nominationForm", "endpointUrl"],
+      ["set-nf-notice", "nominationForm", "notice"],
+      ["set-nf-closed-msg", "nominationForm", "closedMessage"],
       ["set-portal-title", "portal", "title"],
       ["set-portal-eyebrow", "portal", "eyebrow"],
       ["set-portal-assoc", "portal", "association"],
@@ -1289,6 +1303,79 @@
           showToast("Google Apps Script copied! Paste it in Extensions -> Apps Script.");
         } catch (err) {
           showToast("Open google-apps-script/accreditation-sheet.gs in your repo to copy the script.");
+        }
+      });
+    }
+
+    const nfOpenEl = document.getElementById("set-nf-open");
+    if (nfOpenEl) {
+      nfOpenEl.addEventListener("change", function () {
+        workingData.nominationForm = workingData.nominationForm || {};
+        workingData.nominationForm.isOpen = nfOpenEl.checked;
+        markDirty();
+        showToast(
+          nfOpenEl.checked
+            ? "Online Nomination Form set to OPEN."
+            : "Online Nomination Form set to CLOSED."
+        );
+      });
+    }
+
+    const testNfBtn = document.getElementById("btn-test-nf-sheet");
+    const nfLog = document.getElementById("nf-test-log");
+    if (testNfBtn) {
+      testNfBtn.addEventListener("click", async function () {
+        const url = (document.getElementById("set-nf-endpoint").value || "").trim();
+        if (!url) {
+          showToast("Paste your Nomination Google Apps Script Web App URL first.");
+          return;
+        }
+        if (nfLog) {
+          nfLog.hidden = false;
+          nfLog.textContent = "Testing Nomination Google Sheet Web App connection...";
+        }
+        try {
+          const res = await fetch(url, { method: "GET", redirect: "follow" });
+          const text = await res.text();
+          let json;
+          try {
+            json = JSON.parse(text);
+          } catch (err) {
+            throw new Error(
+              "Response was not JSON. Make sure you deployed as Web app with 'Who has access: Anyone' and pasted the /exec URL."
+            );
+          }
+          if (!json.ok) {
+            throw new Error(json.error || "Web App returned an error.");
+          }
+          if (nfLog) {
+            nfLog.textContent =
+              "CONNECTED! Sheet tab: " +
+              (json.sheetName || "Nomination Forms") +
+              " | Nominations submitted so far: " +
+              String(json.totalSubmissions || 0);
+          }
+          showToast("Nomination Sheet connected! (" + String(json.totalSubmissions || 0) + " submitted)");
+        } catch (err) {
+          if (nfLog) {
+            nfLog.textContent = "Connection failed: " + err.message;
+          }
+          showToast("Could not connect to Nomination Google Sheet Web App.");
+        }
+      });
+    }
+
+    const copyNfBtn = document.getElementById("btn-copy-nf-script");
+    if (copyNfBtn) {
+      copyNfBtn.addEventListener("click", async function () {
+        try {
+          const res = await fetch("google-apps-script/nomination-sheet.gs", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const code = await res.text();
+          await navigator.clipboard.writeText(code);
+          showToast("Nomination Apps Script copied! Paste it in Extensions -> Apps Script.");
+        } catch (err) {
+          showToast("Open google-apps-script/nomination-sheet.gs in your repo to copy the script.");
         }
       });
     }
