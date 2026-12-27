@@ -86,9 +86,9 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "form-sales",
       "title": "Sales of Nomination Forms",
-      "dateLabel": "December 10 – 23, 2026",
+      "dateLabel": "December 10 – 27, 2026",
       "startDate": "2026-12-10",
-      "endDate": "2026-12-23",
+      "endDate": "2026-12-27",
       "isTba": false,
       "highlight": false,
       "description": "Purchase of Executive Council and EHSA-RC nomination forms via PalmPay (8033229158) with proof of payment sent via WhatsApp/SMS."
@@ -96,9 +96,9 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "accreditation",
       "title": "Voters Accreditation",
-      "dateLabel": "December 10 – 23, 2026",
+      "dateLabel": "December 10 – 27, 2026",
       "startDate": "2026-12-10",
-      "endDate": "2026-12-23",
+      "endDate": "2026-12-27",
       "isTba": false,
       "highlight": false,
       "description": "Verification and accreditation of eligible undergraduate and postgraduate voters across the Department of Environmental Health Sciences."
