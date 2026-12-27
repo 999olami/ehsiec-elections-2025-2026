@@ -170,5 +170,10 @@ window.EHSIEC_DEFAULT_DATA = {
       "role": "Member, EHSIEC 2025/2026"
     }
   ],
-  "candidates": []
+  "candidates": [],
+  "nominationForm": {
+    "windowLabel": "December 10 - 27, 2026",
+    "endpointUrl": "https://script.google.com/macros/s/AKfycbykBPZEpdi5-wF0DXw2YoVFe-CRp6bt_hVjERc1MY79ewuhkRPlZPCTt3iemQKK9S1Lug/exec",
+    "notice": "Kindly forward the complete PDF file to the Commissioner in charge (Commissioner Karen)."
+  }
 };
