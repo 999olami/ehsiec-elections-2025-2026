@@ -88,7 +88,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "title": "Sales of Nomination Forms",
       "dateLabel": "December 10 – TBA, 2026",
       "startDate": "2026-12-10",
-      "endDate": "2026-12-27",
+      "endDate": "2027-01-09",
       "isTba": false,
       "highlight": false,
       "description": "Purchase of Executive Council and EHSA-RC nomination forms via PalmPay (8033229158) with proof of payment sent via WhatsApp/SMS."
