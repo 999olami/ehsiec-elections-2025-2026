@@ -76,10 +76,10 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "campaign-ban",
       "title": "Lifting of Campaign Ban",
-      "dateLabel": "December 9, 2026",
+      "dateLabel": "",
       "startDate": "2026-12-09",
       "endDate": "2026-12-29",
-      "isTba": false,
+      "isTba": true,
       "highlight": true,
       "description": "Official commencement of lawful and decorous electoral campaigning in accordance with EHSA-UI constitutional rules."
     },
@@ -89,7 +89,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "dateLabel": "December 10 – 27, 2026",
       "startDate": "2026-12-10",
       "endDate": "2026-12-27",
-      "isTba": false,
+      "isTba": true,
       "highlight": false,
       "description": "Purchase of Executive Council and EHSA-RC nomination forms via PalmPay (8033229158) with proof of payment sent via WhatsApp/SMS."
     },
@@ -98,7 +98,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "title": "Voters Accreditation",
       "dateLabel": "December 10 – 27, 2026",
       "startDate": "2026-12-10",
-      "endDate": "2026-12-27",
+      "endDate": "2027-01-09",
       "isTba": false,
       "highlight": false,
       "description": "Verification and accreditation of eligible undergraduate and postgraduate voters across the Department of Environmental Health Sciences."
@@ -109,7 +109,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "dateLabel": "December 28, 2026",
       "startDate": "2026-12-28",
       "endDate": "2026-12-28",
-      "isTba": false,
+      "isTba": true,
       "highlight": false,
       "description": "Mandatory screening before EHSIEC. Every aspirant must obtain a score above 50% (51% and above) to qualify for the ballot."
     },
@@ -129,7 +129,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "dateLabel": "December 29, 2026",
       "startDate": "2026-12-29",
       "endDate": "2026-12-29",
-      "isTba": false,
+      "isTba": true,
       "highlight": false,
       "description": "Cleared candidates present their vision, plans, and manifestos publicly to members of EHSA-UI."
     },
@@ -139,7 +139,7 @@ window.EHSIEC_DEFAULT_DATA = {
       "dateLabel": "December 30, 2026",
       "startDate": "2026-12-30",
       "endDate": "2026-12-30",
-      "isTba": false,
+      "isTba": true,
       "highlight": true,
       "description": "Accredited voting followed immediately by transparent ballot counting at the election venue and official declaration of results."
     }
