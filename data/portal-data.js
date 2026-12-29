@@ -76,27 +76,27 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "campaign-ban",
       "title": "Lifting of Campaign Ban",
-      "dateLabel": "",
+      "dateLabel": "December 10, 2026",
       "startDate": "2026-12-09",
-      "endDate": "2026-12-29",
-      "isTba": true,
+      "endDate": "2026-12-10",
+      "isTba": false,
       "highlight": true,
       "description": "Official commencement of lawful and decorous electoral campaigning in accordance with EHSA-UI constitutional rules."
     },
     {
       "id": "form-sales",
       "title": "Sales of Nomination Forms",
-      "dateLabel": "December 10 – 27, 2026",
+      "dateLabel": "December 10 – TBA, 2026",
       "startDate": "2026-12-10",
       "endDate": "2026-12-27",
-      "isTba": true,
+      "isTba": false,
       "highlight": false,
       "description": "Purchase of Executive Council and EHSA-RC nomination forms via PalmPay (8033229158) with proof of payment sent via WhatsApp/SMS."
     },
     {
       "id": "accreditation",
       "title": "Voters Accreditation",
-      "dateLabel": "December 10 – 27, 2026",
+      "dateLabel": "December 10 – TBA, 2026",
       "startDate": "2026-12-10",
       "endDate": "2027-01-09",
       "isTba": false,
@@ -106,7 +106,7 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "screening",
       "title": "Screening of Aspirants",
-      "dateLabel": "December 28, 2026",
+      "dateLabel": "TBA",
       "startDate": "2026-12-28",
       "endDate": "2026-12-28",
       "isTba": true,
@@ -126,7 +126,7 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "manifesto-day",
       "title": "Manifesto Presentation Day",
-      "dateLabel": "December 29, 2026",
+      "dateLabel": "TBA",
       "startDate": "2026-12-29",
       "endDate": "2026-12-29",
       "isTba": true,
@@ -136,7 +136,7 @@ window.EHSIEC_DEFAULT_DATA = {
     {
       "id": "election-day",
       "title": "Election Day & Immediate Counting",
-      "dateLabel": "December 30, 2026",
+      "dateLabel": "TBA",
       "startDate": "2026-12-30",
       "endDate": "2026-12-30",
       "isTba": true,
