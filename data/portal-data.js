@@ -19,9 +19,9 @@ window.EHSIEC_DEFAULT_DATA = {
   },
   "nomination": {
     "headline": "Nomination Forms Are On Sale",
-    "windowLabel": "December 10 – 27, 2026",
+    "windowLabel": "December 10 – TBA, 2026",
     "startDate": "2026-12-10",
-    "endDate": "2026-12-27",
+    "endDate": "2027-01-09",
     "bank": "PalmPay",
     "accountNumber": "8033229158",
     "accountName": "Karen Emike Bossey",
